@@ -1,0 +1,105 @@
+{
+  "note": "Offline order & parts catalogue. The game also embeds a copy so it works from file:// and with bad wifi. Part names are real current hardware (checked against 2025-2026 chipsets/batteries). No hints in any difficulty.",
+  "modes": {
+    "easy":      { "label": "Easy",      "needs": 3, "choices": 2, "timer": 0,  "budget": 0,   "pass": 2, "ai_prompt": "Generate 1 easy order. Customer is beginner. Use simple needs like long battery, clear photos. 3 needs only." },
+    "medium":    { "label": "Medium",    "needs": 4, "choices": 3, "timer": 0,  "budget": 600, "pass": 3, "ai_prompt": "Generate 1 medium order. Customer is student/worker. 4 needs. Add 1 tricky need like smooth + good camera." },
+    "hard":      { "label": "Hard",      "needs": 5, "choices": 4, "timer": 90, "budget": 450, "pass": 4, "ai_prompt": "Generate 1 hard order. 5 needs. Include 1 conflict, like thin phone vs big battery. No hints." },
+    "veryhard":  { "label": "Very Hard", "needs": 6, "choices": 5, "timer": 60, "budget": 350, "pass": 5, "ai_prompt": "Generate 1 very hard order. 6 needs. 2 conflicts. Customer is picky pro photographer / gamer. Very specific needs." }
+  },
+  "parts": {
+    "Display": [
+      { "id": "disp_iphone16lcd",  "name": "6.1\" Super Retina XDR OLED 60Hz (iPhone 16)",      "price": 62, "spec": "460 ppi · 60Hz · 2000 nits peak",          "traits": ["vivid"] },
+      { "id": "disp_pixel9actua",  "name": "6.3\" Actua OLED 120Hz (Pixel 9)",                  "price": 70, "spec": "120Hz LTPO · 2700 nits peak",               "traits": ["vivid","smooth"] },
+      { "id": "disp_galaxys25",    "name": "6.2\" Dynamic AMOLED 2X 120Hz (Galaxy S25)",        "price": 74, "spec": "120Hz · 2600 nits peak",                    "traits": ["vivid","smooth"] },
+      { "id": "disp_oneplus13",    "name": "6.82\" LTPO AMOLED 120Hz (OnePlus 13)",             "price": 82, "spec": "2K LTPO · 4500 nits peak",                  "traits": ["vivid","smooth","sunlight"] },
+      { "id": "disp_s25ultra",     "name": "6.9\" Dynamic AMOLED 2X 120Hz (Galaxy S25 Ultra)",  "price": 98, "spec": "120Hz · 3000 nits peak · anti-reflective",  "traits": ["vivid","smooth","sunlight"] },
+      { "id": "disp_magic7pro",    "name": "6.8\" LTPO OLED 120Hz (Honor Magic7 Pro)",          "price": 86, "spec": "120Hz · 5000 nits peak",                    "traits": ["vivid","smooth","sunlight"] }
+    ],
+    "Processor": [
+      { "id": "cpu_snap6g3",     "name": "Qualcomm Snapdragon 6 Gen 3 (SM6650-AB)",        "price": 48, "spec": "4nm · Adreno 710 GPU",                    "traits": ["balanced"] },
+      { "id": "cpu_dim7300",     "name": "MediaTek Dimensity 7300 (MT6878)",               "price": 56, "spec": "4nm · Mali-G615 MC2",                     "traits": ["balanced","efficient"] },
+      { "id": "cpu_tensor_g5",   "name": "Google Tensor G5 (Mobile SoC)",                  "price": 66, "spec": "3nm · Immortalis-G715s MC10 GPU",         "traits": ["fast","balanced"] },
+      { "id": "cpu_snap8sgen4",  "name": "Qualcomm Snapdragon 8s Gen 4 (SM8735)",          "price": 84, "spec": "4nm · Adreno 825 GPU",                    "traits": ["fast","gaming"] },
+      { "id": "cpu_dim8400ultra","name": "MediaTek Dimensity 8400 Ultra (MT6899)",         "price": 88, "spec": "All-big-core · Mali-G720 MC7 GPU",        "traits": ["fast","gaming"] },
+      { "id": "cpu_dim9500",     "name": "MediaTek Dimensity 9500 (MT6993)",               "price": 104,"spec": "3nm · G1-Ultra GPU · all-big-core",       "traits": ["fast","gaming"] },
+      { "id": "cpu_snap8elite",  "name": "Qualcomm Snapdragon 8 Elite Gen 5 (SM8850-AC)",  "price": 112,"spec": "3nm Oryon CPU · Adreno 840 GPU",          "traits": ["fast","gaming"] },
+      { "id": "cpu_exynos2600",  "name": "Samsung Exynos 2600 (S5E9945)",                  "price": 96, "spec": "2nm GAA · Xclipse 960 GPU",               "traits": ["fast","gaming"] }
+    ],
+    "Camera": [
+      { "id": "cam_pixel9a",      "name": "64MP Sony IMX787 + 13MP ultrawide (Pixel 9a)",            "price": 52, "spec": "Dual camera · OIS main · 123° ultrawide",        "traits": ["clear","wide","ois"] },
+      { "id": "cam_galaxya55",    "name": "50MP Sony IMX896 + 12MP ultrawide + 5MP macro (Galaxy A55)", "price": 58, "spec": "Triple camera · OIS main · 123° ultrawide",     "traits": ["clear","wide","ois"] },
+      { "id": "cam_pixel9",       "name": "50MP Samsung GN8 + 48MP ultrawide + 10.5MP tele (Pixel 9)", "price": 72, "spec": "Triple camera · OIS · 5x optical zoom",          "traits": ["clear","wide","portrait"] },
+      { "id": "cam_iphone16",     "name": "48MP Sony IMX904 + 12MP ultrawide (iPhone 16)",            "price": 76, "spec": "Dual camera · sensor-shift OIS · 2x crop zoom",  "traits": ["clear","wide"] },
+      { "id": "cam_galaxys25",    "name": "50MP Samsung GN3 + 12MP ultrawide + 10MP tele (Galaxy S25)",  "price": 80, "spec": "Triple camera · OIS · 3x optical zoom",          "traits": ["clear","wide","portrait"] },
+      { "id": "cam_oneplus13",    "name": "50MP Sony LYT-808 + 50MP ultrawide + 64MP tele (OnePlus 13)", "price": 86, "spec": "Hasselblad triple · OIS main · 3x periscope tele", "traits": ["clear","wide","portrait","ois"] },
+      { "id": "cam_s25ultra",     "name": "200MP Samsung HP2 + 50MP ultrawide + 50MP tele (Galaxy S25 Ultra)", "price": 98, "spec": "Quad camera · OIS · 5x periscope + 10x zoom",    "traits": ["clear","wide","portrait","pro"] },
+      { "id": "cam_findx8ultra",  "name": "50MP Sony LYT-900 + 50MP ultrawide + 200MP tele (Oppo Find X8 Ultra)", "price": 96, "spec": "1-inch main sensor · OIS · 6x periscope tele",     "traits": ["clear","night","portrait","pro"] },
+      { "id": "cam_vivox200pro",  "name": "50MP Sony LYT-818 + 50MP ultrawide + 200MP tele (Vivo X200 Pro)", "price": 94, "spec": "zeiss triple · OIS · 3.7x tele · night mode",     "traits": ["clear","night","portrait","pro"] },
+      { "id": "cam_magic7pro",    "name": "50MP OV50H + 50MP ultrawide + 200MP tele (Honor Magic7 Pro)", "price": 90, "spec": "Triple camera · OIS · 3x periscope tele",         "traits": ["clear","portrait","pro"] }
+    ],
+    "Battery": [
+      { "id": "bat_pixel9a",      "name": "5100mAh Li-Ion · 23W wired (Pixel 9a)",                    "price": 46, "spec": "5100mAh · 23W wired charging",        "traits": ["long"] },
+      { "id": "bat_galaxys25",    "name": "4000mAh Li-Ion · 25W wired (Galaxy S25)",                  "price": 42, "spec": "4000mAh · 25W wired · 15W wireless",  "traits": ["balanced"] },
+      { "id": "bat_pixel9",       "name": "4700mAh Li-Ion · 27W wired (Pixel 9)",                     "price": 48, "spec": "4700mAh · 27W wired charging",        "traits": ["balanced"] },
+      { "id": "bat_s25ultra",     "name": "5000mAh Li-Ion · 45W wired (Galaxy S25 Ultra)",            "price": 58, "spec": "5000mAh · 45W wired · 15W wireless",  "traits": ["long","fastcharge"] },
+      { "id": "bat_oneplus13",    "name": "6000mAh Si/C · 100W wired (OnePlus 13)",                   "price": 70, "spec": "6000mAh silicon-carbon · 100W SUPERVOOC", "traits": ["long","fastcharge"] },
+      { "id": "bat_findx8ultra",  "name": "6100mAh Si/C · 100W wired (Oppo Find X8 Ultra)",           "price": 72, "spec": "6100mAh silicon-carbon · 100W SUPERVOOC", "traits": ["long","fastcharge"] },
+      { "id": "bat_x200pro",      "name": "6000mAh Si/C · 90W wired (Vivo X200 Pro)",                 "price": 68, "spec": "6000mAh silicon-carbon · 90W FlashCharge", "traits": ["long","fastcharge"] },
+      { "id": "bat_magic7pro",    "name": "5850mAh Si/C · 100W wired (Honor Magic7 Pro)",             "price": 66, "spec": "5850mAh silicon-carbon · 100W SuperCharge", "traits": ["long","fastcharge"] },
+      { "id": "bat_gt7pro",       "name": "6500mAh Si/C · 120W wired (Realme GT7 Pro)",               "price": 64, "spec": "6500mAh silicon-carbon · 120W SUPERVOOC", "traits": ["long","fastcharge"] },
+      { "id": "bat_iphone16",     "name": "3561mAh Li-Ion · 15W MagSafe (iPhone 16)",                 "price": 44, "spec": "3561mAh · 15W MagSafe wireless",       "traits": ["balanced"] }
+    ],
+    "Storage": [
+      { "id": "sto_64",      "name": "64GB eMMC 5.1",                       "price": 22, "spec": "64GB · eMMC 5.1",              "traits": [] },
+      { "id": "sto_128u2",   "name": "128GB UFS 2.2",                       "price": 40, "spec": "128GB · UFS 2.2",              "traits": ["storage128"] },
+      { "id": "sto_128sd",   "name": "128GB UFS 3.1 + microSDXC slot",      "price": 48, "spec": "128GB · UFS 3.1 · expandable", "traits": ["storage128","expandable"] },
+      { "id": "sto_256u3",   "name": "256GB UFS 3.1",                       "price": 64, "spec": "256GB · UFS 3.1",              "traits": ["lots","storage128"] },
+      { "id": "sto_256u4",   "name": "256GB UFS 4.0",                       "price": 72, "spec": "256GB · UFS 4.0",              "traits": ["lots","storage128"] },
+      { "id": "sto_512u4",   "name": "512GB UFS 4.0",                       "price": 92, "spec": "512GB · UFS 4.0",              "traits": ["lots","storage128"] },
+      { "id": "sto_512u41tb","name": "512GB UFS 4.1 + 1TB microSDXC",       "price": 104,"spec": "512GB · UFS 4.1 · expandable to 1TB", "traits": ["lots","storage128","expandable"] }
+    ]
+  },
+  "needs": [
+    { "id": "smooth",      "category": "Display",   "trait": "smooth",      "text": "Screen feels smooth when I scroll and play" },
+    { "id": "sunlight",    "category": "Display",   "trait": "sunlight",    "text": "I can read the screen in bright sun outdoors" },
+    { "id": "vivid",       "category": "Display",   "trait": "vivid",       "text": "Colours really stand out and look vivid" },
+    { "id": "gaming",      "category": "Processor", "trait": "gaming",      "text": "Big games run without lag or stutter" },
+    { "id": "fastcpu",     "category": "Processor", "trait": "fast",        "text": "Apps open fast, I hate waiting" },
+    { "id": "efficient",   "category": "Processor", "trait": "efficient",   "text": "Phone stays cool and doesn't drain power fast" },
+    { "id": "night",       "category": "Camera",    "trait": "night",       "text": "Night photos that are clear" },
+    { "id": "clearcam",    "category": "Camera",    "trait": "clear",       "text": "Clear photos of family and everyday moments" },
+    { "id": "portrait",    "category": "Camera",    "trait": "portrait",    "text": "Portrait photos with a nice blurred background" },
+    { "id": "wide",        "category": "Camera",    "trait": "wide",        "text": "Wide group shots and landscapes on trips" },
+    { "id": "procamera",   "category": "Camera",    "trait": "pro",         "text": "Professional-level sharp photos" },
+    { "id": "longbat",     "category": "Battery",   "trait": "long",        "text": "Long battery life — lasts me all day" },
+    { "id": "fastcharge",  "category": "Battery",   "trait": "fastcharge",  "text": "Charges super fast when I'm in a rush" },
+    { "id": "lotsstore",   "category": "Storage",   "trait": "lots",        "text": "Store thousands of photos and videos, no worry" },
+    { "id": "expandstore", "category": "Storage",   "trait": "expandable",  "text": "I can add more space later with a memory card" }
+  ],
+  "customers": [
+    { "name": "Quinn",   "type": "Outdoor Enthusiast" },
+    { "name": "Maya",    "type": "Student Photographer" },
+    { "name": "Leo",     "type": "Mobile Gamer" },
+    { "name": "Sam",     "type": "Busy Parent" },
+    { "name": "Aria",    "type": "Travel Vlogger" },
+    { "name": "Ben",     "type": "Office Worker" },
+    { "name": "Nora",    "type": "Night Owl" },
+    { "name": "Ezra",    "type": "Pro Photographer" },
+    { "name": "Ivy",     "type": "Fitness Runner" },
+    { "name": "Omar",    "type": "Delivery Driver" }
+  ],
+  "reviews_good": [
+    "This is exactly what I asked for — love it!",
+    "Wow, it nails everything I wanted. Super happy!",
+    "Perfect. The phone feels made just for me."
+  ],
+  "reviews_mid": [
+    "Pretty good, close enough for me.",
+    "Mostly what I wanted — happy overall."
+  ],
+  "reviews_bad": [
+    "This is NOT what I asked for at all. Very disappointed.",
+    "It misses what matters most to me. Please take it back.",
+    "Honestly? I expected much better than this."
+  ]
+}

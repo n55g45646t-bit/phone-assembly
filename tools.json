@@ -1,0 +1,44 @@
+{
+  "tools": [
+    {
+      "name": "get_current_order",
+      "description": "See current customer and requirements. Call this first.",
+      "parameters": {}
+    },
+    {
+      "name": "get_part_options",
+      "description": "See all part choices for one category: Display, Processor, Camera, Battery, Storage",
+      "parameters": { "category": "Display" }
+    },
+    {
+      "name": "choose_part",
+      "description": "Pick 1 part for 1 category",
+      "parameters": { "category": "Camera", "part_id": "camera_50mp_ois" }
+    },
+    {
+      "name": "check_match",
+      "description": "Press Check button. See score and what matched / missed.",
+      "parameters": {}
+    },
+    {
+      "name": "next_order",
+      "description": "Go to next order after checking.",
+      "parameters": {}
+    },
+    {
+      "name": "get_score",
+      "description": "See current score, timer, budget, round.",
+      "parameters": {}
+    },
+    {
+      "name": "create_customer_want",
+      "description": "AI as customer creates wants for new order. Use this to make Order Card.",
+      "parameters": { "customer_name": "Quinn", "customer_type": "Outdoor Enthusiast", "difficulty": "Easy", "num_wants": 3 }
+    },
+    {
+      "name": "write_customer_review",
+      "description": "SAME AI as reviewer. After build, give stars and KEEP/RETURN.",
+      "parameters": { "stars": 5, "review_text": "1 sentence", "decision": "KEEP or RETURN" }
+    }
+  ]
+}

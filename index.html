@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141a22">
+<title>Phone Assembly — Match The Order</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  :root{
+    --bg:#e7eaee; --mat:#dfe3e8;
+    --surface:#ffffff; --surface-2:#f1f3f6; --surface-3:#e4e8ed;
+    --ink:#141a22; --ink-2:#3d4654; --muted:#66707e; --faint:#98a1ad;
+    --line:#dbe0e6; --line-2:#c9d0d9;
+    --paper:#fffdf4; --paper-ink:#26334d; --paper-blue:#1c4fa0; --paper-red:#d9480f;
+    --accent:#e85d04; --accent-dark:#c44d02; --accent-soft:#fdeed3;
+    --green:#137333; --green-bg:#dcefe2; --green-ink:#0c3d21;
+    --red:#b3261e; --red-bg:#f9dedc; --red-ink:#410e0b;
+    --amber-ink:#6d4c00; --amber-bg:#fdeed3;
+    --blue:#1c4fa0; --blue-bg:#dfeaff; --blue-ink:#0d2a54;
+    --dark:#141a22; --dark-2:#232b36;
+    --shadow:0 1px 2px rgba(20,26,34,.10),0 4px 16px rgba(20,26,34,.06);
+    --shadow-lg:0 12px 40px rgba(20,26,34,.28);
+    --ease:cubic-bezier(.2,0,0,1);
+    --mono:ui-monospace,"SF Mono","Roboto Mono",Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#101216; --mat:#171a1f;
+      --surface:#1c2026; --surface-2:#242932; --surface-3:#2e3540;
+      --ink:#e8ebef; --ink-2:#c3cad4; --muted:#9aa3b0; --faint:#6f7885;
+      --line:#2e3540; --line-2:#3d4654;
+      --green:#8fd6a0; --green-bg:#123524; --green-ink:#c8f2d4;
+      --red:#ffb4ab; --red-bg:#4a1714; --red-ink:#ffdad6;
+      --amber-ink:#f5d67a; --amber-bg:#4a3a08;
+      --blue:#a8c7fa; --blue-bg:#16283f; --blue-ink:#d3e3fd;
+      --accent:#ff8a3d; --accent-soft:#3d2b12;
+      --shadow:0 1px 2px rgba(0,0,0,.5);
+      --shadow-lg:0 12px 40px rgba(0,0,0,.6);
+    }
+  }
+  html,body{margin:0;padding:0;overflow-x:hidden}
+  body{
+    font-family:Roboto,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+    background:var(--bg); color:var(--ink); font-size:16px; line-height:1.5;
+    -webkit-font-smoothing:antialiased; padding-bottom:env(safe-area-inset-bottom);
+  }
+  button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  svg.ic{flex:none;display:block}
+  .wrap{max-width:580px;margin:0 auto;padding:0 16px 48px}
+  .hidden{display:none!important}
+  .muted{color:var(--muted)} .small{font-size:13px} .tiny{font-size:12px}
+  .spacer{flex:1}
+  .mono{font-family:var(--mono)}
+
+  /* ---------- app bar ---------- */
+  .topbar{position:sticky;top:0;z-index:40;background:var(--surface);box-shadow:0 1px 0 var(--line)}
+  .topbar-in{max-width:580px;margin:0 auto;padding:10px 12px 10px 16px;display:flex;align-items:center;gap:9px}
+  .logo{width:38px;height:38px;border-radius:11px;background:var(--ink);color:var(--surface);display:flex;align-items:center;justify-content:center;flex:none}
+  .brand{font-size:16px;font-weight:700;letter-spacing:.1px;line-height:1.15;flex:1;min-width:0;white-space:nowrap;overflow:hidden}
+  .brand small{display:block;font-weight:500;font-size:11px;color:var(--faint);letter-spacing:.4px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  @media(max-width:400px){.brand small{display:none}.key-pill{padding:0 9px!important;font-size:12px!important}.topbar-in{gap:6px;padding-left:12px;padding-right:8px}}
+  .icon-btn{width:42px;height:42px;border-radius:999px;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;flex:none}
+  .icon-btn:active{background:var(--surface-3)}
+  .key-pill{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;flex:none;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--muted)}
+  .key-pill .dot{width:8px;height:8px;border-radius:50%;background:var(--faint)}
+  .key-pill.on{color:var(--green)} .key-pill.on .dot{background:#1e8e3e}
+  .key-pill.warn{color:var(--amber-ink)} .key-pill.warn .dot{background:#e37400}
+
+  /* ---------- type & buttons ---------- */
+  .eyebrow{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent)}
+  h1{font-size:31px;line-height:1.16;letter-spacing:-.5px;font-weight:700;margin:8px 0 8px}
+  h2{font-size:17px;font-weight:700;margin:0 0 6px;letter-spacing:.1px}
+  .section-label{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--faint);margin:30px 2px 10px}
+  .btn{border-radius:999px;padding:0 22px;font-size:14.5px;font-weight:600;min-height:50px;display:inline-flex;align-items:center;justify-content:center;gap:9px;text-align:center;transition:background .15s var(--ease),transform .1s var(--ease);user-select:none}
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--ink);color:var(--surface)}
+  .btn-accent{background:var(--accent);color:#fff}
+  .btn-accent:active{background:var(--accent-dark)}
+  .btn-primary:disabled,.btn-accent:disabled{background:var(--surface-3);color:var(--faint);cursor:not-allowed;transform:none}
+  .btn-outline{border:1.5px solid var(--line-2);color:var(--ink);background:var(--surface)}
+  .btn-text{color:var(--accent);padding:0 14px;min-height:44px}
+  .btn-danger-solid{background:#c5221f;color:#fff}
+  .btn-block{width:100%}
+  .btn-row{display:flex;gap:9px;margin-top:14px}
+  .btn-row .btn{flex:1}
+  .badge{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+  .badge-green{background:var(--green-bg);color:var(--green-ink)}
+  .badge-amber{background:var(--amber-bg);color:var(--amber-ink)}
+  .badge-grey{background:var(--surface-3);color:var(--muted)}
+  .badge-red{background:var(--red-bg);color:var(--red-ink)}
+  .badge-blue{background:var(--blue-bg);color:var(--blue-ink)}
+
+  /* ---------- cards & lists ---------- */
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:20px;margin-top:16px}
+  .mode-list{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+  .mode-row{display:flex;align-items:center;gap:15px;width:100%;text-align:left;padding:15px 18px 15px 16px;min-height:74px;position:relative;transition:background .15s var(--ease)}
+  .mode-row:active{background:var(--surface-2)}
+  .mode-row + .mode-row::before{content:"";position:absolute;left:82px;right:0;top:0;height:1px;background:var(--line)}
+  .mode-row.locked{opacity:.55}
+  .mode-num{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--faint);width:22px;text-align:right;flex:none}
+  .mode-av{width:50px;height:50px;border-radius:16px;display:flex;align-items:center;justify-content:center;flex:none}
+  .mode-main{flex:1;min-width:0}
+  .mode-name{font-size:16.5px;font-weight:700}
+  .mode-desc{font-size:13px;color:var(--muted);line-height:1.4;margin-top:1px}
+  .mode-sub{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--blue);margin-top:3px}
+  .mode-end{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:none;color:var(--faint)}
+
+  /* ---------- AI connection ---------- */
+  .conn-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:20px;margin-top:18px}
+  .conn-head{display:flex;gap:14px;align-items:flex-start}
+  .conn-av{width:48px;height:48px;border-radius:15px;background:var(--ink);color:var(--surface);display:flex;align-items:center;justify-content:center;flex:none}
+  .conn-title{font-size:17px;font-weight:700;line-height:1.25}
+  .conn-sub{font-size:13px;color:var(--muted);line-height:1.5;margin-top:3px;overflow-wrap:break-word}
+  .conn-sub code{font-family:var(--mono);font-size:11.5px;background:var(--surface-3);padding:1px 6px;border-radius:6px;word-break:break-all}
+  .field{margin-top:16px}
+  .field label{display:block;font-size:11.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--faint);margin:0 0 7px 2px}
+  .key-wrap{position:relative}
+  .key-wrap input{padding-right:96px!important}
+  .key-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);height:42px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:700;color:var(--accent)}
+  .field input{width:100%;min-width:0;height:56px;padding:0 16px;border:1.5px solid var(--line-2);border-radius:14px;font-size:15px;font-family:var(--mono);background:var(--surface);color:var(--ink)}
+  .field input::placeholder{color:var(--faint);font-family:Roboto,system-ui,sans-serif}
+  .field input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .key-status{display:flex;gap:10px;align-items:flex-start;border-radius:14px;padding:12px 14px;margin-top:14px;font-size:13px;line-height:1.5;font-weight:500}
+  .key-status.ok{background:var(--green-bg);color:var(--green-ink)}
+  .key-status.off{background:var(--amber-bg);color:var(--amber-ink)}
+  .key-status.err{background:var(--red-bg);color:var(--red-ink)}
+  .conn-title .badge{margin-left:8px;vertical-align:1px}
+  .ai-jobs{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+  .ai-job{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:999px;background:var(--surface-2);color:var(--faint);border:1px solid var(--line)}
+  .ai-job.on{background:var(--green-bg);color:var(--green-ink);border-color:transparent}
+  .sheet-note{font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:8px}
+  .steps{margin:16px 0 0;padding:0;list-style:none;counter-reset:step}
+  .steps li{counter-increment:step;position:relative;padding:4px 0 4px 36px;font-size:13.5px;color:var(--muted);line-height:1.5;overflow-wrap:break-word}
+  .steps li::before{content:counter(step);position:absolute;left:0;top:5px;width:24px;height:24px;border-radius:50%;background:var(--surface-3);color:var(--ink);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .steps a{color:var(--accent);font-weight:700;text-decoration:none}
+  .test-result{font-size:13px;line-height:1.5;margin-top:10px;min-height:20px;font-weight:500;overflow-wrap:break-word}
+  .test-result.ok{color:var(--green)} .test-result.err{color:var(--red)}
+  .spin-s{display:inline-block;width:15px;height:15px;vertical-align:-2px;margin-right:8px;border-radius:50%;border:2.5px solid var(--surface-3);border-top-color:var(--accent);animation:spin .7s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* ---------- autoplay reward card ---------- */
+  .checklist{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+  .checklist .cl{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:999px;background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+  .checklist .cl.done{background:var(--green-bg);color:var(--green-ink);border-color:transparent}
+  .progress-row{display:flex;align-items:center;gap:12px;margin-top:14px}
+  .progress-track{flex:1;height:6px;border-radius:999px;background:var(--surface-3);overflow:hidden}
+  .progress-fill{height:100%;background:var(--accent);border-radius:999px;transition:width .4s var(--ease)}
+  .seg{display:inline-flex;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+  .seg button{border-radius:999px;padding:0 16px;font-weight:600;font-size:13px;min-height:38px;color:var(--muted)}
+  .seg button.on{background:var(--ink);color:var(--surface)}
+  .seg-dark{background:var(--dark-2);border-color:transparent}
+  .seg-dark button{color:#b7bfca}
+  .seg-dark button.on{background:#e8eaed;color:#141a22}
+
+  /* ---------- AI playing bar ---------- */
+  .ai-bar{position:sticky;top:62px;z-index:35;background:var(--dark);color:#e8eaed;border-radius:22px;padding:16px 18px;box-shadow:var(--shadow-lg);margin-top:14px}
+  .ai-bar .row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .ai-live{width:9px;height:9px;border-radius:50%;background:#f9ab00;flex:none;animation:pulse 1.5s var(--ease) infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+  .ai-bar .title{font-weight:700;font-size:15px}
+  .ai-bar .sub{color:#9aa3b0;font-size:12.5px;margin-top:3px;line-height:1.5}
+  .ai-tag{background:#2e3540;color:#d5dbe3;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:1px;padding:4px 9px;border-radius:6px;text-transform:uppercase}
+  .ai-log{background:var(--dark-2);border-radius:14px;padding:10px 13px;margin-top:12px;font-size:12px;line-height:1.6;min-height:64px;font-family:var(--mono)}
+  .ai-log div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#aeb6c2}
+  .ai-log div:first-child{color:#ffb25e}
+
+  /* ---------- game HUD ---------- */
+  .hud{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .chip{display:inline-flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:0 13px;height:37px;font-weight:600;font-size:13.5px;box-shadow:var(--shadow)}
+  .chip.warn{background:var(--red-bg);color:var(--red-ink);border-color:transparent}
+  .chip .mono{font-size:12.5px}
+  .timerbar{height:5px;background:var(--surface-3);border-radius:999px;margin-top:12px;overflow:hidden}
+  .timerfill{height:100%;background:var(--accent);width:100%;transition:width 1s linear}
+  .timerfill.low{background:#d93025}
+
+  /* ---------- order ticket ---------- */
+  .ticket{display:flex;position:relative;margin-top:16px;background-color:var(--paper);color:var(--paper-ink);
+    background-image:radial-gradient(rgba(28,79,160,.06) 1px,transparent 1.4px),repeating-linear-gradient(0deg,rgba(28,79,160,.025) 0 1px,transparent 1px 5px);
+    background-size:9px 9px,100% 5px;
+    border:1px solid #ddd5bd;border-radius:3px;
+    filter:drop-shadow(0 1px 2px rgba(60,50,20,.14)) drop-shadow(0 12px 22px rgba(20,26,34,.10));
+    overflow:hidden}
+  .ticket-stub{width:102px;flex:none;display:flex;flex-direction:column;padding:14px 11px 12px;border-right:2px dashed rgba(28,79,160,.45);position:relative}
+  .ticket-stub::before,.ticket-stub::after{content:"";position:absolute;right:-11px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:1px solid #ddd5bd;z-index:2}
+  .ticket-stub::before{top:-11px}.ticket-stub::after{bottom:-11px}
+  .ticket-label{align-self:flex-end;text-align:right;color:var(--paper-red);font-size:10.5px;font-weight:800;letter-spacing:1.8px;line-height:1.4;text-transform:uppercase}
+  .ticket-no{font-family:var(--mono);font-size:33px;font-weight:700;color:var(--paper-blue);line-height:1.1;text-align:right;margin-top:2px}
+  .ticket-rule{height:1px;background:rgba(28,79,160,.35);margin:10px 0 9px}
+  .ticket-name{font-size:14.5px;font-weight:700;text-align:right;line-height:1.25}
+  .ticket-type{font-size:11px;color:#75829e;text-align:right;margin-top:1px;line-height:1.3}
+  .ticket-tag{margin-top:auto;padding-top:10px;display:flex;justify-content:flex-end}
+  .ticket-tag span{background:var(--paper-blue);color:#fff;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.8px;padding:4px 9px;border-radius:3px;text-transform:uppercase}
+  .ticket-main{flex:1;min-width:0;padding:15px 16px 13px 17px;display:flex;flex-direction:column}
+  .ticket-req-label{font-size:13px;font-weight:700;color:var(--paper-blue);margin-bottom:6px}
+  .ticket-reqs{list-style:none;margin:0;padding:0}
+  .ticket-reqs li{position:relative;font-size:14.5px;line-height:1.45;padding:3px 0 3px 23px}
+  .ticket-reqs li::before{content:"";position:absolute;left:0;top:6px;width:13px;height:13px;border:2px solid var(--paper-blue);border-radius:3px;background:rgba(255,255,255,.6)}
+  .ticket-foot{margin-top:auto;padding-top:11px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .ticket-src{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--amber-ink);background:var(--accent-soft);border:1px solid #ecd9ae;padding:4px 9px;border-radius:999px}
+  .ticket-src.local{color:#5f6368;background:rgba(0,0,0,.05);border-color:rgba(0,0,0,.12)}
+  .ticket-note{flex-basis:100%;font-size:11.5px;color:#8b94a7;line-height:1.5;margin-top:2px}
+  @media(max-width:380px){.ticket-stub{width:86px}.ticket-no{font-size:28px}}
+
+  /* ---------- assembly bench: phone preview + build sheet ---------- */
+  .bench{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:18px;margin-top:12px}
+  .bench-in{display:flex;gap:18px;align-items:flex-start}
+  .phone-prev{flex:none;width:128px}
+  .phone-prev svg{width:100%;height:auto;display:block}
+  .bench-caption{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--faint);text-align:center;margin-top:8px}
+  .build-sheet{flex:1;min-width:0}
+  .build-sheet .bs-title{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
+  .bs-row{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid var(--line);min-height:41px}
+  .bs-row:last-of-type{border-bottom:0}
+  .bs-ic{width:30px;height:30px;border-radius:9px;background:var(--surface-2);color:var(--muted);display:flex;align-items:center;justify-content:center;flex:none}
+  .bs-row.filled .bs-ic{background:var(--accent-soft);color:var(--accent)}
+  .bs-meta{flex:1;min-width:0}
+  .bs-cat{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--faint)}
+  .bs-part{font-size:13.5px;font-weight:600;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bs-row.empty .bs-part{color:var(--faint);font-weight:500}
+  .bs-price{font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--green);flex:none}
+  .bs-total{display:flex;justify-content:space-between;align-items:center;padding-top:11px;margin-top:2px;border-top:2px solid var(--line)}
+  .bs-total .t{font-weight:700;font-size:14px}
+  .bs-total .v{font-family:var(--mono);font-weight:700;font-size:16px}
+  .bs-total .v.over{color:var(--red)}
+  .budget-bar{height:6px;border-radius:999px;background:var(--surface-3);margin-top:9px;overflow:hidden}
+  .budget-fill{height:100%;background:var(--green);border-radius:999px;transition:width .3s var(--ease)}
+  .budget-fill.over{background:#d93025}
+  .budget-note{font-size:12px;color:var(--muted);margin-top:6px}
+  .budget-note.over{color:var(--red);font-weight:700}
+  @media(max-width:380px){.phone-prev{width:104px}.bench-in{gap:12px}}
+
+  /* ---------- parts picker ---------- */
+  .cat-head{display:flex;align-items:center;gap:10px;margin:24px 2px 9px}
+  .cat-head .cat-name{font-size:15px;font-weight:700}
+  .cat-head .cat-picked{margin-left:auto;font-size:12.5px;color:var(--accent);font-weight:700;max-width:55%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .opt-list{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+  .part{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:13px 16px;min-height:66px;position:relative;background:var(--surface);transition:background .15s var(--ease)}
+  .part + .part::before{content:"";position:absolute;left:64px;right:0;top:0;height:1px;background:var(--line)}
+  .part:active{background:var(--surface-2)}
+  .part.sel{background:var(--accent-soft)}
+  .part .radio{width:23px;height:23px;border-radius:50%;border:2px solid var(--faint);flex:none;position:relative}
+  .part.sel .radio{border-color:var(--accent)}
+  .part.sel .radio::after{content:"";position:absolute;inset:3.5px;border-radius:50%;background:var(--accent);animation:pop .18s var(--ease)}
+  @keyframes pop{from{transform:scale(.4)}to{transform:scale(1)}}
+  .part .pmeta{flex:1;min-width:0}
+  .part .pname{font-weight:600;font-size:15px;line-height:1.3}
+  .part .pspec{font-size:12.5px;color:var(--muted);margin-top:1px}
+  .part .pprice{font-family:var(--mono);font-size:13.5px;font-weight:700;color:var(--green);flex:none}
+
+  /* ---------- sticky check bar ---------- */
+  .checkbar{position:sticky;bottom:0;z-index:20;background:linear-gradient(transparent,var(--bg) 38%);padding:20px 0 calc(10px + env(safe-area-inset-bottom));margin-top:20px}
+  .checkbar-in{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow-lg);padding:8px 8px 8px 20px}
+  .checkbar .cb-info{min-width:0;flex:1}
+  .checkbar .cb-main{font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .checkbar .cb-sub{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+  .checkbar .cb-sub.over{color:var(--red);font-weight:700}
+  .checkbar .btn{flex:none}
+
+  /* ---------- sheets / modals ---------- */
+  .modal-bg{position:fixed;inset:0;background:rgba(16,20,27,.5);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+  .modal{background:var(--surface);color:var(--ink);width:100%;max-width:580px;max-height:94vh;overflow:auto;border-radius:28px 28px 0 0;padding:10px 22px calc(24px + env(safe-area-inset-bottom));box-shadow:var(--shadow-lg);animation:sheetUp .26s var(--ease)}
+  @keyframes sheetUp{from{transform:translateY(36px);opacity:.6}to{transform:none;opacity:1}}
+  @media(min-width:620px){.modal-bg{padding:24px;align-items:center}.modal{border-radius:28px}}
+  .grab{width:36px;height:4.5px;border-radius:999px;background:var(--surface-3);margin:8px auto 16px}
+  .sheet-head{display:flex;align-items:center;gap:13px}
+  .sheet-av{width:50px;height:50px;border-radius:50%;background:var(--blue-bg);color:var(--blue-ink);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;flex:none}
+  .sheet-title{font-size:18px;font-weight:700;line-height:1.25}
+  .sheet-sub{font-size:13px;color:var(--muted)}
+  .stars{display:inline-flex;gap:3px;color:#f9a825}
+  .stars .off{color:var(--surface-3)}
+  .decision{font-size:15px;font-weight:800;letter-spacing:2px;border-radius:14px;text-align:center;padding:14px;margin-top:16px;text-transform:uppercase}
+  .decision.keep{background:var(--green-bg);color:var(--green-ink)}
+  .decision.return{background:var(--red-bg);color:var(--red-ink)}
+  .review-box{background:var(--surface-2);border-radius:18px;padding:15px 17px;margin-top:14px;font-size:15px;line-height:1.55}
+  .review-src{font-size:12px;color:var(--faint);margin-top:7px}
+  .result-line{display:flex;gap:12px;align-items:flex-start;padding:13px 2px;border-bottom:1px solid var(--line)}
+  .result-line:last-of-type{border-bottom:0}
+  .ric{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+  .ric.ok{background:var(--green-bg);color:var(--green-ink)}
+  .ric.no{background:var(--red-bg);color:var(--red-ink)}
+  .kv{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid var(--line);font-size:14.5px}
+  .kv:last-child{border-bottom:0}
+  .kv span{color:var(--muted)} .kv b{font-weight:700;text-align:right}
+  .sheet-hero{text-align:center;margin:8px 0 2px}
+  .sheet-hero .hero-ic{width:82px;height:82px;border-radius:28px;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;background:var(--green-bg);color:var(--green-ink)}
+  .sheet-hero.return .hero-ic{background:var(--red-bg);color:var(--red-ink)}
+  .sheet-hero h2{font-size:22px}
+  .sheet-hero p{color:var(--muted);font-size:14px;margin:5px 0 0;line-height:1.55}
+  .stat-grid{display:flex;gap:10px;margin-top:16px}
+  .stat-cell{flex:1;background:var(--surface-2);border-radius:16px;padding:13px 8px;text-align:center}
+  .stat-cell .sv{font-family:var(--mono);font-size:22px;font-weight:700}
+  .stat-cell .sl{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--faint);margin-top:2px}
+
+  /* ---------- loading / toast ---------- */
+  .loading{display:flex;flex-direction:column;align-items:center;gap:14px;padding:60px 20px;color:var(--muted);font-weight:500;text-align:center}
+  .spinner{width:40px;height:40px;border-radius:50%;border:4px solid var(--surface-3);border-top-color:var(--accent);animation:spin .8s linear infinite}
+  .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));background:#141a22;color:#f2f4f7;border-radius:14px;padding:13px 18px;font-size:13.5px;font-weight:500;z-index:90;box-shadow:var(--shadow-lg);max-width:92vw;text-align:center;line-height:1.5}
+  .toast button{color:#ffb25e;font-weight:700;margin-left:8px}
+  .empty-state{text-align:center;padding:36px 20px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="logo" aria-hidden="true">
+      <svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.8h3"/></svg>
+    </div>
+    <div class="brand">Phone Assembly<small>Match the order</small></div>
+    <div class="spacer"></div>
+    <button class="key-pill" id="aiPill" title="Cloud AI status" aria-label="Cloud AI status">
+      <span class="dot"></span><span id="aiPillText">AI offline</span>
+    </button>
+    <button class="icon-btn" id="btnSettings" title="AI settings" aria-label="AI settings">
+      <svg class="ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.6 14.2a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5v.2a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H2.4a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H8.4a1.6 1.6 0 0 0 1-1.5V2.4a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1h.2a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>
+    </button>
+    <button class="icon-btn" id="btnHomeTop" title="Home" aria-label="Home">
+      <svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.2 12 3l9 7.2"/><path d="M5.5 8.5V20a1 1 0 0 0 1 1H10v-6h4v6h3.5a1 1 0 0 0 1-1V8.5"/></svg>
+    </button>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ================= HOME ================= -->
+  <section id="screenHome">
+    <div style="margin-top:24px">
+      <div class="eyebrow">Phone Assembly Workshop</div>
+      <h1>Build the phone<br>the customer asked for.</h1>
+      <p class="muted" style="margin:0;font-size:15px;max-width:46ch">Read the order in plain words, fit the right parts on the bench, then press Check. No setup, no account — just play.</p>
+    </div>
+
+    <div class="section-label">Difficulty</div>
+    <div class="mode-list" id="modeList"></div>
+
+    <div class="conn-card" id="aiCard">
+      <div class="conn-head">
+        <div class="conn-av" aria-hidden="true">
+          <svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.4 12.6 8.6 17.8 10.2 12.6 11.8 11 17 9.4 11.8 4.2 10.2 9.4 8.6 11 3.4z"/><path d="M18.6 15.2 19.3 17.3 21.4 18 19.3 18.7 18.6 20.8 17.9 18.7 15.8 18 17.9 17.3 18.6 15.2z"/></svg>
+        </div>
+        <div style="flex:1;min-width:0">
+          <div class="conn-title">Cloud AI<span class="badge badge-grey" id="aiCardBadge">Offline</span></div>
+          <div class="conn-sub" id="aiCardSub">Without a key the game uses the built-in catalogue.</div>
+        </div>
+      </div>
+      <div class="ai-jobs" id="aiJobs"></div>
+      <button class="btn btn-outline btn-block" id="btnSettingsHome" style="margin-top:16px">
+        <svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.6v2.8M12 18.6v2.8M4.4 4.4l2 2M17.6 17.6l2 2M2.6 12h2.8M18.6 12h2.8M4.4 19.6l2-2M17.6 6.4l2-2"/></svg>
+        AI settings — paste your NVIDIA key
+      </button>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;gap:14px;align-items:flex-start">
+        <div class="conn-av" style="background:var(--surface-3);color:var(--muted)" aria-hidden="true">
+          <svg class="ic" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        </div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:16.5px;font-weight:700" id="autoplayStatus">AI Auto-Play — locked</div>
+          <div class="small muted" id="autoplayProgress" style="margin-top:2px;line-height:1.55">Beat Easy, Medium, Hard and Very Hard to unlock the cheat.</div>
+        </div>
+        <span class="badge badge-grey" id="autoplayBadge">Locked</span>
+      </div>
+      <div class="checklist" id="autoplayChecklist"></div>
+      <div class="progress-row" aria-hidden="true">
+        <div class="progress-track"><div class="progress-fill" id="autoplayProgressFill" style="width:0%"></div></div>
+        <span class="small muted mono" id="autoplayProgressText" style="font-weight:700"></span>
+      </div>
+      <div id="autoplayControlsHome" class="hidden" style="margin-top:16px">
+        <button class="btn btn-accent btn-block" id="btnAutoHome">
+          <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
+          Start AI Auto-Play in Endless
+        </button>
+        <div class="small muted" style="margin:15px 0 7px 2px;font-weight:600">Playback speed</div>
+        <div class="seg" id="segSpeedHome">
+          <button data-speed="slow">Slow</button><button data-speed="fast" class="on">Fast</button><button data-speed="instant">Instant</button>
+        </div>
+        <p class="small muted" style="margin-top:10px;line-height:1.55">One AI, three jobs: it writes the order, builds the phone using only tools.json, then reviews its own work. Without a key the built-in player does the same job.</p>
+      </div>
+    </div>
+
+    <p class="tiny muted" style="text-align:center;margin-top:22px;line-height:1.65">Progress and your Endless best score are saved on this device.<br>No key, no wifi — orders fall back to the built-in catalogue.</p>
+  </section>
+
+  <!-- ================= GAME ================= -->
+  <section id="screenGame" class="hidden">
+    <div id="aiBar" class="ai-bar hidden">
+      <div class="row">
+        <span class="ai-live" aria-hidden="true"></span>
+        <span class="title" id="aiBarTitle">AI is playing</span>
+        <span class="ai-tag">AI vs AI</span>
+        <div class="spacer"></div>
+        <button class="btn btn-danger-solid" id="btnStopAuto" style="min-height:44px;padding:0 20px">
+          <svg class="ic" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
+          Stop
+        </button>
+      </div>
+      <div class="sub">Built-in Player vs Built-in Customer — it writes the wants, builds the phone with tools.json, then reviews it.</div>
+      <div class="ai-log" id="aiLog"></div>
+      <div style="display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap">
+        <span class="tiny" style="color:#9aa3b0;font-weight:700;letter-spacing:1.2px;text-transform:uppercase">Speed</span>
+        <div class="seg seg-dark" id="segSpeedGame">
+          <button data-speed="slow">Slow</button><button data-speed="fast" class="on">Fast</button><button data-speed="instant">Instant</button>
+        </div>
+        <div class="spacer"></div>
+        <button class="btn btn-outline" id="btnToggleAuto" style="min-height:44px;background:transparent;border-color:#454f5e;color:#d5dbe3">Auto OFF</button>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;margin-top:8px">
+      <button class="btn btn-text" id="btnBackHome" style="margin-left:-14px">
+        <svg class="ic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5.5 8.5 12l6.5 6.5"/></svg>
+        Home
+      </button>
+      <div class="spacer"></div>
+      <span class="tiny muted mono" id="gameModeTag" style="font-weight:700;letter-spacing:1px;text-transform:uppercase"></span>
+    </div>
+
+    <div class="hud" id="hud"></div>
+    <div class="timerbar hidden" id="timerBarWrap"><div class="timerfill" id="timerFill"></div></div>
+
+    <div id="gameBody">
+      <div class="loading"><div class="spinner"></div><div id="loadingText">Preparing your order…</div></div>
+    </div>
+  </section>
+</div>
+
+<div id="modalRoot"></div>
+<div id="toast" class="toast hidden"></div>
+
+<script>
+"use strict";
+/* =====================================================================
+   Phone Assembly — Match The Order
+   Fully offline, no API key, no account, no setup.
+   Orders, reviews and Auto-Play all run locally from orders.json.
+   Auto-Play (locked cheat) may only use the tools in tools.json.
+===================================================================== */
+
+/* ---------------- icons (inline SVG, no emoji) ---------------- */
+const IC = {
+  check:'<svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 9.5 17.5 19.5 7"/></svg>',
+  cross:'<svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  lock:'<svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+  chevR:'<svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg>',
+  bulb:'<svg class="ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 18h5M10.5 21h3"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8h5c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z"/></svg>',
+  clock:'<svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+  trophy:'<svg class="ic" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17.5V21M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 5.5H4a2.5 2.5 0 0 0 2.6 4.5M17 5.5h3A2.5 2.5 0 0 1 17.4 10"/></svg>',
+  ret:'<svg class="ic" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h9.5a6.5 6.5 0 0 1 0 13H8"/></svg>',
+  cloudOff:'<svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 .4-8.98A5.5 5.5 0 0 0 7.14 12 4 4 0 0 0 6.5 19h11z"/><path d="m4 4 16 16"/></svg>'
+};
+const CAT_ICON = {
+  Display:'<svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20.5h6M12 16.5v4"/></svg>',
+  Processor:'<svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2.5v3M15 2.5v3M9 18.5v3M15 18.5v3M2.5 9h3M2.5 15h3M18.5 9h3M18.5 15h3"/></svg>',
+  Camera:'<svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h2.2l1.6-2.2A1 1 0 0 1 8.6 5.3h6.8a1 1 0 0 1 .8.5L17.8 8H20a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="14" r="3.4"/></svg>',
+  Battery:'<svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="8" width="16" height="8" rx="2"/><path d="M21.5 10.5v3"/><path d="M11 9.8 8.6 12.6h2.2L9.4 15.2" stroke-linejoin="round"/></svg>',
+  Storage:'<svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l4 4v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M8 3v5h8V3M8 21v-7h8v7"/></svg>'
+};
+function starSVG(on){
+  return '<svg class="ic'+(on?"":" off")+'" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9 2.9-6z"/></svg>';
+}
+function modeAvatar(key){
+  if(key==="easy") return '<svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 13c0-3.5-2.8-5.5-7-5.5 0 4.2 2 6.6 5.5 6.6"/><path d="M12 10c0-3.5 2.8-5.5 7-5.5 0 4.2-2 6.6-5.5 6.6"/></svg>';
+  if(key==="medium") return '<svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5 12 5l9.5 4.5L12 14 2.5 9.5z"/><path d="M6.5 11.8V16c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3v-4.2"/><path d="M21.5 9.5v5"/></svg>';
+  if(key==="hard") return '<svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3-1.5 4.8-2.7 6.4C8.1 11 8 12.2 8 13.5A4.5 4.5 0 0 0 12.5 18c2.4 0 4.5-1.9 4.5-4.5 0-2.2-1.3-3.9-2.4-5.5-.4 1-1.1 1.8-2.1 2.2C13 8 12.5 5.3 12 3z"/><path d="M12 21a5.5 5.5 0 0 1-5.5-5.5c0-2 1-3.6 2.2-5.2"/></svg>';
+  if(key==="veryhard") return '<svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H6a2 2 0 0 0-2 2v3.5A2.5 2.5 0 0 0 6.5 11H8"/><path d="M16 3h2a2 2 0 0 1 2 2v3.5A2.5 2.5 0 0 1 17.5 11H16"/><path d="M8 21H6a2 2 0 0 1-2-2v-3.5A2.5 2.5 0 0 1 6.5 13H8"/><path d="M16 21h2a2 2 0 0 0 2-2v-3.5A2.5 2.5 0 0 0 17.5 13H16"/><rect x="8.5" y="8.5" width="7" height="7" rx="1.5"/></svg>';
+  return '<svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.2 15.3a4.6 4.6 0 0 0 0-6.6l-4.7-4.7a4.6 4.6 0 0 0-6.6 0l-1.2 1.2a4.6 4.6 0 0 0 0 6.6l4.7 4.7a4.6 4.6 0 0 0 6.6 0l1.2-1.2z" transform="rotate(45 12 12)"/></svg>';
+}
+const MODE_TINTS = {
+  easy:    ["#dcefe2","#137333"],
+  medium:  ["#dfeaff","#1c4fa0"],
+  hard:    ["#fdeed3","#8a6100"],
+  veryhard:["#f9dedc","#b3261e"],
+  endless: ["#ece1fa","#5f3ea8"]
+};
+
+/* ---------------- data: modes, parts, needs (= orders.json) ---------------- */
+const CATS = ["Display","Processor","Camera","Battery","Storage"];
+const MODES = {
+  easy:     {key:"easy",    label:"Easy",      needs:3, choices:2, timer:0,  budget:0,   pass:2,
+             desc:"3 wants · 2 choices per part · no timer · no budget",
+             ai_prompt:"Generate 1 easy order. Customer is beginner. Use simple needs like long battery, clear photos. 3 needs only."},
+  medium:   {key:"medium",  label:"Medium",    needs:4, choices:3, timer:0,  budget:600, pass:3,
+             desc:"4 wants · 3 choices per part · no timer · $600 budget",
+             ai_prompt:"Generate 1 medium order. Customer is student/worker. 4 needs. Add 1 tricky need like smooth + good camera."},
+  hard:     {key:"hard",    label:"Hard",      needs:5, choices:4, timer:90, budget:450, pass:4,
+             desc:"5 wants · 4 choices per part · 90 seconds · $450 budget",
+             ai_prompt:"Generate 1 hard order. 5 needs. Include 1 conflict, like thin phone vs big battery. No hints."},
+  veryhard: {key:"veryhard",label:"Very Hard", needs:6, choices:5, timer:60, budget:350, pass:5,
+             desc:"6 wants · 5 choices per part · 60 seconds · $350 · must match 5 of 6",
+             ai_prompt:"Generate 1 very hard order. 6 needs. 2 conflicts. Customer is picky pro photographer / gamer. Very specific needs."},
+  endless:  {key:"endless", label:"Endless",   needs:0, choices:0, timer:0,  budget:0,   pass:0,
+             desc:"Infinite orders, harder every round. Two returns in a row ends the run.",
+             ai_prompt:""}
+};
+const MODE_ORDER = ["easy","medium","hard","veryhard"];
+
+const PARTS = {
+  "Display":[
+    {id:"disp_iphone16lcd",  name:"6.1\" Super Retina XDR OLED 60Hz (iPhone 16)",      price:62, spec:"460 ppi · 60Hz · 2000 nits peak",          traits:["vivid"]},
+    {id:"disp_pixel9actua",  name:"6.3\" Actua OLED 120Hz (Pixel 9)",                  price:70, spec:"120Hz LTPO · 2700 nits peak",               traits:["vivid","smooth"]},
+    {id:"disp_galaxys25",    name:"6.2\" Dynamic AMOLED 2X 120Hz (Galaxy S25)",        price:74, spec:"120Hz · 2600 nits peak",                    traits:["vivid","smooth"]},
+    {id:"disp_oneplus13",    name:"6.82\" LTPO AMOLED 120Hz (OnePlus 13)",             price:82, spec:"2K LTPO · 4500 nits peak",                  traits:["vivid","smooth","sunlight"]},
+    {id:"disp_s25ultra",     name:"6.9\" Dynamic AMOLED 2X 120Hz (Galaxy S25 Ultra)",  price:98, spec:"120Hz · 3000 nits peak · anti-reflective",  traits:["vivid","smooth","sunlight"]},
+    {id:"disp_magic7pro",    name:"6.8\" LTPO OLED 120Hz (Honor Magic7 Pro)",          price:86, spec:"120Hz · 5000 nits peak",                    traits:["vivid","smooth","sunlight"]}
+  ],
+  "Processor":[
+    {id:"cpu_snap6g3",     name:"Qualcomm Snapdragon 6 Gen 3 (SM6650-AB)",        price:48, spec:"4nm · Adreno 710 GPU",                    traits:["balanced"]},
+    {id:"cpu_dim7300",     name:"MediaTek Dimensity 7300 (MT6878)",               price:56, spec:"4nm · Mali-G615 MC2",                     traits:["balanced","efficient"]},
+    {id:"cpu_tensor_g5",   name:"Google Tensor G5 (Mobile SoC)",                  price:66, spec:"3nm · Immortalis-G715s MC10 GPU",         traits:["fast","balanced"]},
+    {id:"cpu_snap8sgen4",  name:"Qualcomm Snapdragon 8s Gen 4 (SM8735)",          price:84, spec:"4nm · Adreno 825 GPU",                    traits:["fast","gaming"]},
+    {id:"cpu_dim8400ultra",name:"MediaTek Dimensity 8400 Ultra (MT6899)",         price:88, spec:"All-big-core · Mali-G720 MC7 GPU",        traits:["fast","gaming"]},
+    {id:"cpu_dim9500",     name:"MediaTek Dimensity 9500 (MT6993)",               price:104,spec:"3nm · G1-Ultra GPU · all-big-core",       traits:["fast","gaming"]},
+    {id:"cpu_snap8elite",  name:"Qualcomm Snapdragon 8 Elite Gen 5 (SM8850-AC)",  price:112,spec:"3nm Oryon CPU · Adreno 840 GPU",          traits:["fast","gaming"]},
+    {id:"cpu_exynos2600",  name:"Samsung Exynos 2600 (S5E9945)",                  price:96, spec:"2nm GAA · Xclipse 960 GPU",               traits:["fast","gaming"]}
+  ],
+  "Camera":[
+    {id:"cam_pixel9a",      name:"64MP Sony IMX787 + 13MP ultrawide (Pixel 9a)",            price:52, spec:"Dual camera · OIS main · 123° ultrawide",        traits:["clear","wide","ois"]},
+    {id:"cam_galaxya55",    name:"50MP Sony IMX896 + 12MP ultrawide + 5MP macro (Galaxy A55)",price:58, spec:"Triple camera · OIS main · 123° ultrawide",     traits:["clear","wide","ois"]},
+    {id:"cam_pixel9",       name:"50MP Samsung GN8 + 48MP ultrawide + 10.5MP tele (Pixel 9)",price:72, spec:"Triple camera · OIS · 5x optical zoom",          traits:["clear","wide","portrait"]},
+    {id:"cam_iphone16",     name:"48MP Sony IMX904 + 12MP ultrawide (iPhone 16)",            price:76, spec:"Dual camera · sensor-shift OIS · 2x crop zoom",  traits:["clear","wide"]},
+    {id:"cam_galaxys25",    name:"50MP Samsung GN3 + 12MP ultrawide + 10MP tele (Galaxy S25)",price:80, spec:"Triple camera · OIS · 3x optical zoom",          traits:["clear","wide","portrait"]},
+    {id:"cam_oneplus13",    name:"50MP Sony LYT-808 + 50MP ultrawide + 64MP tele (OnePlus 13)",price:86, spec:"Hasselblad triple · OIS main · 3x periscope tele",traits:["clear","wide","portrait","ois"]},
+    {id:"cam_s25ultra",     name:"200MP Samsung HP2 + 50MP ultrawide + 50MP tele (Galaxy S25 Ultra)",price:98, spec:"Quad camera · OIS · 5x periscope + 10x zoom",    traits:["clear","wide","portrait","pro"]},
+    {id:"cam_findx8ultra",  name:"50MP Sony LYT-900 + 50MP ultrawide + 200MP tele (Oppo Find X8 Ultra)",price:96, spec:"1-inch main sensor · OIS · 6x periscope tele",     traits:["clear","night","portrait","pro"]},
+    {id:"cam_vivox200pro",  name:"50MP Sony LYT-818 + 50MP ultrawide + 200MP tele (Vivo X200 Pro)",price:94, spec:"zeiss triple · OIS · 3.7x tele · night mode",     traits:["clear","night","portrait","pro"]},
+    {id:"cam_magic7pro",    name:"50MP OV50H + 50MP ultrawide + 200MP tele (Honor Magic7 Pro)",price:90, spec:"Triple camera · OIS · 3x periscope tele",         traits:["clear","portrait","pro"]}
+  ],
+  "Battery":[
+    {id:"bat_pixel9a",      name:"5100mAh Li-Ion · 23W wired (Pixel 9a)",                    price:46, spec:"5100mAh · 23W wired charging",        traits:["long"]},
+    {id:"bat_galaxys25",    name:"4000mAh Li-Ion · 25W wired (Galaxy S25)",                  price:42, spec:"4000mAh · 25W wired · 15W wireless",  traits:["balanced"]},
+    {id:"bat_pixel9",       name:"4700mAh Li-Ion · 27W wired (Pixel 9)",                     price:48, spec:"4700mAh · 27W wired charging",        traits:["balanced"]},
+    {id:"bat_s25ultra",     name:"5000mAh Li-Ion · 45W wired (Galaxy S25 Ultra)",            price:58, spec:"5000mAh · 45W wired · 15W wireless",  traits:["long","fastcharge"]},
+    {id:"bat_oneplus13",    name:"6000mAh Si/C · 100W wired (OnePlus 13)",                   price:70, spec:"6000mAh silicon-carbon · 100W SUPERVOOC",traits:["long","fastcharge"]},
+    {id:"bat_findx8ultra",  name:"6100mAh Si/C · 100W wired (Oppo Find X8 Ultra)",           price:72, spec:"6100mAh silicon-carbon · 100W SUPERVOOC",traits:["long","fastcharge"]},
+    {id:"bat_x200pro",      name:"6000mAh Si/C · 90W wired (Vivo X200 Pro)",                 price:68, spec:"6000mAh silicon-carbon · 90W FlashCharge",traits:["long","fastcharge"]},
+    {id:"bat_magic7pro",    name:"5850mAh Si/C · 100W wired (Honor Magic7 Pro)",             price:66, spec:"5850mAh silicon-carbon · 100W SuperCharge",traits:["long","fastcharge"]},
+    {id:"bat_gt7pro",       name:"6500mAh Si/C · 120W wired (Realme GT7 Pro)",               price:64, spec:"6500mAh silicon-carbon · 120W SUPERVOOC",traits:["long","fastcharge"]},
+    {id:"bat_iphone16",     name:"3561mAh Li-Ion · 15W MagSafe (iPhone 16)",                 price:44, spec:"3561mAh · 15W MagSafe wireless",       traits:["balanced"]}
+  ],
+  "Storage":[
+    {id:"sto_64",      name:"64GB eMMC 5.1",                       price:22, spec:"64GB · eMMC 5.1",              traits:[]},
+    {id:"sto_128u2",   name:"128GB UFS 2.2",                       price:40, spec:"128GB · UFS 2.2",              traits:["storage128"]},
+    {id:"sto_128sd",   name:"128GB UFS 3.1 + microSDXC slot",      price:48, spec:"128GB · UFS 3.1 · expandable", traits:["storage128","expandable"]},
+    {id:"sto_256u3",   name:"256GB UFS 3.1",                       price:64, spec:"256GB · UFS 3.1",              traits:["lots","storage128"]},
+    {id:"sto_256u4",   name:"256GB UFS 4.0",                       price:72, spec:"256GB · UFS 4.0",              traits:["lots","storage128"]},
+    {id:"sto_512u4",   name:"512GB UFS 4.0",                       price:92, spec:"512GB · UFS 4.0",              traits:["lots","storage128"]},
+    {id:"sto_512u41tb",name:"512GB UFS 4.1 + 1TB microSDXC",       price:104,spec:"512GB · UFS 4.1 · expandable to 1TB",traits:["lots","storage128","expandable"]}
+  ]
+};
+const NEEDS = [
+  {id:"smooth",category:"Display",trait:"smooth",text:"Screen feels smooth when I scroll and play",kw:["smooth","scroll","120hz","refresh","fluid"]},
+  {id:"sunlight",category:"Display",trait:"sunlight",text:"I can read the screen in bright sun outdoors",kw:["sun","outdoor","bright","readable","sunny","glare"]},
+  {id:"vivid",category:"Display",trait:"vivid",text:"Colours really stand out and look vivid",kw:["vivid","colour","color","stand out","bright colours","punchy","amoled"]},
+  {id:"gaming",category:"Processor",trait:"gaming",text:"Big games run without lag or stutter",kw:["game","gaming","lag","stutter","fps"]},
+  {id:"fastcpu",category:"Processor",trait:"fast",text:"Apps open fast, I hate waiting",kw:["fast","quick","speed","open fast","snappy"]},
+  {id:"efficient",category:"Processor",trait:"efficient",text:"Phone stays cool and doesn't drain power fast",kw:["cool","heat","efficient","power saving","warm"]},
+  {id:"night",category:"Camera",trait:"night",text:"Night photos that are clear",kw:["night","low light","dark","evening"]},
+  {id:"clearcam",category:"Camera",trait:"clear",text:"Clear photos of family and everyday moments",kw:["clear","sharp photo","everyday photo","family photo"]},
+  {id:"portrait",category:"Camera",trait:"portrait",text:"Portrait photos with a nice blurred background",kw:["portrait","blur","bokeh","background blur"]},
+  {id:"wide",category:"Camera",trait:"wide",text:"Wide group shots and landscapes on trips",kw:["wide","group","landscape","trip","travel"]},
+  {id:"procamera",category:"Camera",trait:"pro",text:"Professional-level sharp photos",kw:["professional","pro photo","108mp","best camera"]},
+  {id:"longbat",category:"Battery",trait:"long",text:"Long battery life — lasts me all day",kw:["long battery","all day","battery life","lasts"]},
+  {id:"fastcharge",category:"Battery",trait:"fastcharge",text:"Charges super fast when I'm in a rush",kw:["fast charg","quick charg","charges fast","rush"]},
+  {id:"lotsstore",category:"Storage",trait:"lots",text:"Store thousands of photos and videos, no worry",kw:["thousands","lots of","storage","photos and videos","space for"]},
+  {id:"expandstore",category:"Storage",trait:"expandable",text:"I can add more space later with a memory card",kw:["memory card","microsd","expand","add more space"]}
+];
+const CONFLICT_PAIRS = [
+  ["night","wide"],["night","portrait"],["wide","portrait"]
+];
+const CUSTOMERS = [
+  {name:"Quinn",type:"Outdoor Enthusiast"},{name:"Maya",type:"Student Photographer"},
+  {name:"Leo",type:"Mobile Gamer"},{name:"Sam",type:"Busy Parent"},
+  {name:"Aria",type:"Travel Vlogger"},{name:"Ben",type:"Office Worker"},
+  {name:"Nora",type:"Night Owl"},{name:"Ezra",type:"Pro Photographer"},
+  {name:"Ivy",type:"Fitness Runner"},{name:"Omar",type:"Delivery Driver"}
+];
+const REVIEWS = {
+  good:["This is exactly what I asked for — love it!","Wow, it nails everything I wanted. Super happy!","Perfect. The phone feels made just for me."],
+  mid:["Pretty good, close enough for me.","Mostly what I wanted — happy overall."],
+  bad:["This is NOT what I asked for at all. Very disappointed.","It misses what matters most to me. Please take it back.","Honestly? I expected much better than this."]
+};
+
+/* tools.json — the ONLY tools the AI Auto-Player may call */
+const TOOLS_DEF = [
+  {name:"get_current_order",description:"See current customer and requirements. Call this first.",parameters:{type:"object",properties:{}}},
+  {name:"get_part_options",description:"See all part choices for one category: Display, Processor, Camera, Battery, Storage",parameters:{type:"object",properties:{category:{type:"string"}},required:["category"]}},
+  {name:"choose_part",description:"Pick 1 part for 1 category",parameters:{type:"object",properties:{category:{type:"string"},part_id:{type:"string"}},required:["category","part_id"]}},
+  {name:"check_match",description:"Press Check button. See score and what matched / missed.",parameters:{type:"object",properties:{}}},
+  {name:"next_order",description:"Go to next order after checking.",parameters:{type:"object",properties:{}}},
+  {name:"get_score",description:"See current score, timer, budget, round.",parameters:{type:"object",properties:{}}},
+  {name:"create_customer_want",description:"AI as customer creates wants for new order. Use this to make Order Card.",parameters:{type:"object",properties:{customer_name:{type:"string"},customer_type:{type:"string"},difficulty:{type:"string"},num_wants:{type:"integer"}},required:["customer_name","customer_type","difficulty","num_wants"]}},
+  {name:"write_customer_review",description:"SAME AI as reviewer. After build, give stars and KEEP/RETURN.",parameters:{type:"object",properties:{stars:{type:"integer"},review_text:{type:"string"},decision:{type:"string"}},required:["stars","review_text","decision"]}}
+];
+const ALLOWED_TOOLS = new Set(TOOLS_DEF.map(t=>t.name));
+
+/* ---------------- storage / progress ---------------- */
+const LS_PROGRESS = "pa_progress_v1";
+function loadProgress(){
+  try{ return Object.assign({beaten:{}, endlessBest:0, endlessRoundMax:0}, JSON.parse(localStorage.getItem(LS_PROGRESS)||"{}")); }
+  catch(e){ return {beaten:{},endlessBest:0,endlessRoundMax:0}; }
+}
+function saveProgress(){ try{ localStorage.setItem(LS_PROGRESS, JSON.stringify(state.progress)); }catch(e){} }
+function modeUnlocked(key){
+  if(key==="easy") return true;
+  if(key==="endless") return MODE_ORDER.every(k=>state.progress.beaten[k]);
+  const i = MODE_ORDER.indexOf(key);
+  return i>0 ? !!state.progress.beaten[MODE_ORDER[i-1]] : true;
+}
+function autoplayUnlocked(){
+  // Auto-Play rule: unlocks after beating Easy + Medium + Hard + Very Hard.
+  return MODE_ORDER.every(k=>state.progress.beaten[k]);
+}
+
+/* =====================================================================
+   CLOUD AI — one model, three jobs (NVIDIA NIM, OpenAI-compatible)
+     Phase 1 · customer → writes the order in plain words
+     Phase 2 · reviewer → stars, one sentence, KEEP / RETURN
+     Phase 3 · player   → auto-plays, and may only call tools.json
+   The key is typed by the player, kept in this browser's localStorage and
+   sent to NVIDIA through the player's own Cloudflare Worker (worker.js in
+   this project) because browsers are blocked from calling NVIDIA directly.
+   No key is written anywhere in these files. No key / no wifi → the game
+   plays from orders.json and from orders the AI already wrote (cached).
+   ===================================================================== */
+const LS_KEY="NVIDIA_API_KEY", LS_WORKER="PA_WORKER_URL", LS_MODEL="PA_MODEL", LS_AICACHE="pa_ai_cache_v1";
+const DEFAULT_MODEL="meta/llama-3.1-8b-instruct";
+const NVIDIA_DIRECT="https://integrate.api.nvidia.com/v1";
+
+const ai = {
+  key(){ try{ return (localStorage.getItem(LS_KEY)||"").trim(); }catch(e){ return ""; } },
+  worker(){ try{ return (localStorage.getItem(LS_WORKER)||"").trim().replace(/\/+$/,""); }catch(e){ return ""; } },
+  model(){ try{ return (localStorage.getItem(LS_MODEL)||"").trim()||DEFAULT_MODEL; }catch(e){ return DEFAULT_MODEL; } },
+  hasKey(){ return !!this.key(); },
+  usable(){ return this.hasKey() && !(this.downUntil && Date.now()<this.downUntil); },
+  phase(){ if(!this.hasKey()) return "none"; return this.lastOk?"on":(this.lastErr?"err":"set"); },
+  lastOk:false, lastErr:"", downUntil:0
+};
+function AiError(kind,msg){ this.name="AiError"; this.kind=kind; this.message=msg; }
+AiError.prototype = Object.create(Error.prototype);
+
+async function aiChat(messages, opts){
+  opts = opts || {};
+  const key = ai.key();
+  if(!key) throw new AiError("nokey","No NVIDIA key saved yet — open AI settings and paste one.");
+  const base = ai.worker() || NVIDIA_DIRECT;
+  const body = { model: ai.model(), messages, temperature: opts.temperature==null?0.7:opts.temperature,
+                 max_tokens: opts.maxTokens||700, top_p:0.9 };
+  if(opts.tools && opts.tools.length){
+    body.tools = opts.tools.map(t=>({type:"function",function:t}));
+    body.tool_choice = "auto";
+  }
+  const ctrl = new AbortController();
+  const timer = setTimeout(()=>ctrl.abort(), opts.timeout||32000);
+  let res;
+  try{
+    res = await fetch(base+"/chat/completions",{
+      method:"POST",
+      headers:{ "Content-Type":"application/json", Authorization:"Bearer "+key, Accept:"application/json" },
+      body: JSON.stringify(body),
+      signal: ctrl.signal
+    });
+  }catch(err){
+    clearTimeout(timer);
+    const m = String((err&&err.message)||err);
+    ai.lastOk = false;
+    ai.downUntil = Date.now()+45000;
+    if(/abort/i.test(m)){ ai.lastErr="The AI took too long to answer."; throw new AiError("timeout", ai.lastErr); }
+    ai.lastErr = ai.worker()
+      ? ("Could not reach your Worker at "+base+". Check the URL in AI settings and that it is deployed.")
+      : "This browser cannot call NVIDIA directly (NVIDIA sends no CORS header). Paste your Worker URL in AI settings — the worker.js file in this project is that proxy.";
+    throw new AiError("network", ai.lastErr);
+  }
+  clearTimeout(timer);
+  const raw = await res.text();
+  let data = null; try{ data = JSON.parse(raw); }catch(e){}
+  if(!res.ok){
+    ai.lastOk = false;
+    const detail = (data&&data.error&&(data.error.message||data.error)) || (data&&data.message) || raw.slice(0,220) || ("HTTP "+res.status);
+    let hint = "";
+    if(res.status===401||res.status===403) hint = " The key was rejected — paste a fresh nvapi-… key.";
+    else if(res.status===404) hint = " The model \""+ai.model()+"\" is not available. Try "+DEFAULT_MODEL+".";
+    else if(res.status===429) hint = " Rate limited — wait a few seconds.";
+    ai.lastErr = "NVIDIA said HTTP "+res.status+"."+hint+" "+detail;
+    throw new AiError("http", ai.lastErr);
+  }
+  ai.lastOk = true; ai.lastErr = "";
+  const choice = data && data.choices && data.choices[0];
+  if(!choice || !choice.message) throw new AiError("shape","The AI reply had no message.");
+  return { message: choice.message, data };
+}
+
+function extractJSON(text){
+  if(!text) return null;
+  let s = String(text).replace(/```json/gi,"").replace(/```/g,"").trim();
+  const start = s.indexOf("{");
+  if(start<0) return null;
+  let depth=0, inStr=false, esc=false;
+  for(let i=start;i<s.length;i++){
+    const c=s[i];
+    if(inStr){
+      if(esc) esc=false;
+      else if(c==="\\") esc=true;
+      else if(c==='"') inStr=false;
+      continue;
+    }
+    if(c==='"'){ inStr=true; continue; }
+    if(c==="{") depth++;
+    else if(c==="}"){
+      depth--;
+      if(depth===0){ try{ return JSON.parse(s.slice(start,i+1)); }catch(e){ return null; } }
+    }
+  }
+  return null;
+}
+const SPEC_WORDS = /\d+\s?(hz|mp|mah|gb|tb|nm|nits|ppi|watt|w\b)|adreno|mali|xclipse|snapdragon|dimensity|exynos|tensor g|oris|ltpo|amoled|oled|ufs|emmc|ois|periscope|hasselblad|zeiss/i;
+function plainWords(text){
+  let t = String(text==null?"":text).replace(/[\r\n]+/g," ").replace(/\s+/g," ").trim();
+  t = t.replace(/^[\s"'“”]+|[\s"'“”]+$/g,"");
+  if(!t) return "";
+  if(SPEC_WORDS.test(t)) return "";
+  if(t.length>110) t = t.slice(0,107).trim()+"…";
+  return t;
+}
+function reviewFromJSON(obj, result){
+  if(!obj) return null;
+  let text = String(obj.review_text||"").replace(/\s+/g," ").trim();
+  if(!text) return null;
+  if(text.length>160) text = text.slice(0,157)+"…";
+  let stars = Math.round(Number(obj.stars));
+  if(!isFinite(stars)) stars = result.stars;
+  stars = Math.max(1,Math.min(5,stars));
+  return { stars, text, decision: result.passed?"KEEP":"RETURN" };
+}
+
+/* ---- cache: everything the AI made, so bad wifi changes nothing ---- */
+function aiCacheLoad(){
+  try{
+    const c = JSON.parse(localStorage.getItem(LS_AICACHE)||"{}");
+    return { orders:Array.isArray(c.orders)?c.orders:[], reviews:Array.isArray(c.reviews)?c.reviews:[] };
+  }catch(e){ return {orders:[],reviews:[]}; }
+}
+function aiCacheSave(c){
+  try{ localStorage.setItem(LS_AICACHE, JSON.stringify({orders:c.orders.slice(0,40), reviews:c.reviews.slice(0,40)})); }catch(e){}
+}
+function aiCachePutOrder(order, cfg){
+  const c = aiCacheLoad();
+  c.orders.unshift({mode:cfg.label, tier:cfg.tier||"", budget:order.budget||0, needs:order.needs.length, at:Date.now(), order});
+  aiCacheSave(c);
+}
+function aiCachedOrder(cfg){
+  const c = aiCacheLoad();
+  const fits = c.orders.filter(e=>e && e.order && e.order.needs && e.order.needs.length===cfg.needs
+    && (!cfg.budget || e.order.budget===cfg.budget));
+  const pool = fits.length ? fits : c.orders.filter(e=>e && e.order);
+  if(!pool.length) return null;
+  const e = pool[Math.floor(Math.random()*pool.length)].order;
+  return Object.assign({}, e, {source:"ai", cached:true});
+}
+function aiCachePutReview(result){
+  const c = aiCacheLoad();
+  c.reviews.unshift({passed:!!result.passed, stars:result.aiStars||result.stars, text:result.reviewText, at:Date.now()});
+  aiCacheSave(c);
+}
+function aiCachedReview(result){
+  const c = aiCacheLoad();
+  const pool = c.reviews.filter(r=>!!r.passed===!!result.passed && r.text);
+  if(!pool.length) return null;
+  return pool[Math.floor(Math.random()*pool.length)].text;
+}
+
+/* ---- Phase 1 · the same AI is the customer ---- */
+function needsMenuForPrompt(){
+  return NEEDS.map(n=>"- "+n.id+" · "+n.category+" · "+n.text).join("\n");
+}
+async function aiGenerateOrder(cfg, problem){
+  const sys = "You are the customer in a phone-assembly game. You are a real person, not a spec sheet. "
+    + "You only say what you want in everyday words. You never use numbers, chip names or part specs. "
+    + "Answer with JSON only — no markdown, no commentary.";
+  const user =
+    "MODE RULES: "+cfg.ai_prompt+"\n\n"
+    + "Pick exactly "+cfg.needs+" different needs from this list. Use the id exactly as written, and write your own short everyday sentence for each (max 12 words, no numbers, no specs):\n"
+    + needsMenuForPrompt()+"\n\n"
+    + "Customers you may use: "+CUSTOMERS.map(c=>c.name+" ("+c.type+")").join(", ")+".\n"
+    + "The shop must be able to satisfy you, so choose needs that can be built for $"+(cfg.budget||"any budget")+".\n"
+    + (problem ? ("Your previous answer broke a rule: "+problem+". Fix it.\n") : "")
+    + 'JSON: {"customer_name":"Quinn","customer_type":"Outdoor Enthusiast","wants":[{"need_id":"longbat","text":"lasts a full day on one charge"}]}';
+  const r = await aiChat([{role:"system",content:sys},{role:"user",content:user}], {temperature:0.85, maxTokens:700});
+  return extractJSON(r.message.content);
+}
+function aiOrderFromJSON(obj, cfg){
+  if(!obj || !Array.isArray(obj.wants)) return {error:"there were no wants"};
+  if(obj.wants.length!==cfg.needs) return {error:"there were "+obj.wants.length+" wants instead of "+cfg.needs};
+  const seen = {}, needs = [];
+  for(let i=0;i<obj.wants.length;i++){
+    const id = String((obj.wants[i]&&obj.wants[i].need_id)||"").trim();
+    const base = NEEDS.filter(n=>n.id===id)[0];
+    if(!base) return {error:"the need id \""+id+"\" is not in the list"};
+    if(seen[base.trait]) return {error:"\""+base.trait+"\" was asked for twice"};
+    seen[base.trait] = true;
+    const plain = plainWords(obj.wants[i] && obj.wants[i].text);
+    if(!plain) return {error:"a sentence used technical specs or was empty"};
+    needs.push(Object.assign({}, base, {text:plain}));
+  }
+  const max = maxAchievable(needs);
+  if(max < cfg.pass) return {error:"only "+max+" of "+needs.length+" wants can be matched, the mode needs "+cfg.pass};
+  if(cfg.budget>0){
+    const cm = cheapestMaxCost(needs);
+    if(cm.cost > cfg.budget) return {error:"the cheapest possible build is $"+cm.cost+", over the $"+cfg.budget+" budget"};
+  }
+  const name = String(obj.customer_name||"").trim().slice(0,18) || rand(CUSTOMERS).name;
+  const type = String(obj.customer_type||"").trim().slice(0,32) || "Customer";
+  return { order:{ customerName:name, customerType:type, needs, options:buildOptions(cfg, needs),
+                   budget:cfg.budget||0, timerSec:cfg.timer||0, source:"ai" } };
+}
+async function makeOrder(cfg){
+  if(ai.hasKey()){
+    let problem = "";
+    for(let attempt=0; ai.usable() && attempt<2; attempt++){
+      try{
+        const obj = await aiGenerateOrder(cfg, problem);
+        const built = aiOrderFromJSON(obj, cfg);
+        if(!built.error){
+          aiCachePutOrder(built.order, cfg);
+          updateAiPill();
+          return built.order;
+        }
+        problem = built.error;
+        ai.lastErr = "AI order rejected: "+built.error;
+        updateAiPill();
+      }catch(err){
+        ai.lastOk = false;
+        ai.lastErr = (err && err.message) || "AI unavailable";
+        updateAiPill();
+        break;
+      }
+    }
+    const cached = aiCachedOrder(cfg);
+    if(cached) return cached;
+  }
+  return localOrder(cfg);
+}
+
+/* ---- Phase 2 · the same AI is now the reviewer ---- */
+async function aiReview(order, result, cfg){
+  const kept = result.lines.filter(l=>l.ok), missed = result.lines.filter(l=>!l.ok);
+  const sys = "You are "+order.customerName+", "+order.customerType+". A phone workshop just built your phone. "
+    + "Review it in one short sentence (max 20 words), a real person's voice, no specs, no emoji. "
+    + (result.passed ? "You are keeping it — sound pleased." : "You are returning it — sound disappointed.")
+    + " Answer with JSON only.";
+  const user = "What you asked for:\n"+order.needs.map(n=>"- "+n.text).join("\n")
+    + "\nWhat was built:\n"+(kept.length ? kept.map(l=>"✓ "+l.need.text).join("\n") : "✓ nothing you asked for")
+    + (missed.length ? ("\n"+missed.map(l=>"✗ "+l.need.text+" — they fitted "+l.pickedName).join("\n")) : "")
+    + "\nMatched "+result.matched+" of "+result.total+". Build cost $"+result.cost+(cfg.budget?(" of $"+cfg.budget):"")+"."
+    + (result.timedOut?" They ran out of time.":"") + (result.overBudget?" They went over budget.":"")
+    + '\nJSON: {"stars":'+(result.passed?5:2)+',"review_text":"one sentence","decision":"'+(result.passed?"KEEP":"RETURN")+'"}';
+  const r = await aiChat([{role:"system",content:sys},{role:"user",content:user}], {temperature:0.85, maxTokens:260});
+  return reviewFromJSON(extractJSON(r.message.content), result);
+}
+
+/* ---------------- state ---------------- */
+const state = {
+  progress: loadProgress(),
+  modeKey: "easy",
+  endless: false,
+  round: 1,
+  passedCount: 0,
+  attempts: 0,
+  endlessScore: 0,
+  consecFails: 0,
+  order: null,
+  selections: {},
+  checked: null,
+  timerId: null, timeLeft: 0, timeTotal: 0, timedOut: false,
+  autoplay: { on:false, running:false, speed:"fast", stopFlag:false },
+  orderToken: 0,
+  aiLog: []
+};
+
+/* ---------------- helpers ---------------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rand = arr => arr[Math.floor(Math.random()*arr.length)];
+const shuffle = a => { const x=a.slice(); for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];} return x; };
+const fmtTime = s => { s=Math.max(0,s|0); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); };
+function toast(msg, ms, actionLabel, actionFn){
+  const t=$("toast");
+  t.innerHTML = esc(msg) + (actionLabel ? ' <button type="button" id="toastAction">'+esc(actionLabel)+'</button>' : "");
+  t.classList.remove("hidden");
+  clearTimeout(t._h); t._h=setTimeout(()=>t.classList.add("hidden"), ms||2800);
+  const b=$("toastAction"); if(b) b.onclick=()=>{ t.classList.add("hidden"); if(actionFn) actionFn(); };
+}
+function buzz(p){ try{ if(navigator.vibrate) navigator.vibrate(p); }catch(e){} }
+function currentConfig(){
+  if(!state.endless) return MODES[state.modeKey];
+  return endlessConfig(state.round);
+}
+function endlessConfig(round){
+  const tierKey = round>=15 ? "veryhard" : round>=10 ? "hard" : round>=5 ? "medium" : "easy";
+  const t = MODES[tierKey];
+  const penSteps = Math.floor((round-1)/5);
+  const timer = t.timer>0 ? Math.max(15, t.timer - penSteps*2) : 0;
+  const budget = t.budget>0 ? Math.max(200, t.budget - penSteps*10) : 0;
+  return {key:"endless", tier:tierKey, label:"Endless · "+t.label, needs:t.needs, choices:t.choices,
+          timer, budget, pass:t.pass, penSteps,
+          ai_prompt:"Generate 1 endless order for round "+round+". Round "+round+" difficulty = "+t.label+". Make it fresh, not a repeat of earlier orders."};
+}
+function orderNo(){
+  if(state.endless) return "R"+state.round;
+  return String(state.attempts+1).padStart(4,"0");
+}
+
+/* ---------------- order generation (local, always works) ---------------- */
+function partMatches(part, need){ return !!(part && part.traits && part.traits.includes(need.trait)); }
+function bestPartsFor(cat, catNeeds){
+  return PARTS[cat].map(p=>({p, hit:catNeeds.filter(n=>partMatches(p,n)).length}))
+    .sort((a,b)=> b.hit-a.hit || a.p.price-b.p.price);
+}
+function maxAchievable(needs){
+  let total=0;
+  CATS.forEach(cat=>{
+    const cn = needs.filter(n=>n.category===cat);
+    if(cn.length) total += bestPartsFor(cat,cn)[0].hit;
+  });
+  return total;
+}
+function cheapestMaxCost(needs){
+  let cost=0, hits=0;
+  CATS.forEach(cat=>{
+    const cn=needs.filter(n=>n.category===cat);
+    const best=bestPartsFor(cat,cn)[0];
+    hits+=best.hit; cost+=best.p.price;
+  });
+  return {cost, hits};
+}
+function pickNeeds(cfg){
+  const isHardTier = ["hard","veryhard"].includes(cfg.key) || ["hard","veryhard"].includes(cfg.tier||"");
+  const maxConflicts = isHardTier ? 1 : 0;
+  for(let attempt=0; attempt<80; attempt++){
+    const needs = shuffle(NEEDS).slice(0, cfg.needs);
+    let conflicts=0;
+    for(const [a,b] of CONFLICT_PAIRS){ if(needs.some(n=>n.id===a)&&needs.some(n=>n.id===b)) conflicts++; }
+    if(conflicts>maxConflicts) continue;
+    if(maxAchievable(needs) < cfg.pass) continue;
+    if(cfg.budget>0){
+      const cm = cheapestMaxCost(needs);
+      if(cm.hits<cfg.pass || cm.cost>cfg.budget) continue;
+    }
+    return needs;
+  }
+  const fb=[];
+  ["Display","Camera","Battery","Storage","Processor","Display"].slice(0,cfg.needs).forEach((cat,i)=>{
+    const cand = NEEDS.filter(n=>n.category===cat && !fb.some(f=>f.id===n.id));
+    if(cand.length) fb.push(cand[i%cand.length]);
+  });
+  return fb;
+}
+function buildOptions(cfg, needs){
+  const opts={};
+  CATS.forEach(cat=>{
+    const cn = needs.filter(n=>n.category===cat);
+    const ranked = bestPartsFor(cat,cn);
+    const good = ranked[0].p;
+    const pool = ranked.slice(1).map(r=>r.p)
+      .sort((a,b)=> cn.filter(n=>partMatches(a,n)).length - cn.filter(n=>partMatches(b,n)).length);
+    const list=[good];
+    const want = Math.min(cfg.choices, PARTS[cat].length);
+    while(list.length<want && pool.length){
+      const idx = list.length===1 && pool.length>2 ? 0 : Math.floor(Math.random()*pool.length);
+      list.push(pool.splice(idx,1)[0]);
+    }
+    opts[cat]=shuffle(list);
+  });
+  return opts;
+}
+function localOrder(cfg){
+  const cust = rand(CUSTOMERS);
+  const needs = pickNeeds(cfg);
+  return { customerName:cust.name, customerType:cust.type, needs,
+           options:buildOptions(cfg,needs), budget:cfg.budget||0, timerSec:cfg.timer||0, source:"local" };
+}
+
+function localReview(result){
+  return result.stars>=4 ? rand(REVIEWS.good) : result.stars>=3 ? rand(REVIEWS.mid) : rand(REVIEWS.bad);
+}
+
+/* ---------------- rendering: home ---------------- */
+function renderHome(){
+  const list=$("modeList"); if(!list) return;
+  list.innerHTML="";
+  const tunerTexts = {
+    easy:"Pass 10 orders to unlock Medium",
+    medium:"Pass 10 orders to unlock Hard",
+    hard:"Pass 10 orders to unlock Very Hard",
+    veryhard:"Pass 10 orders to unlock Endless"
+  };
+  MODE_ORDER.forEach((k,idx)=>{
+    const m=MODES[k], unlocked=modeUnlocked(k), beaten=!!state.progress.beaten[k];
+    const tint=MODE_TINTS[k];
+    const b=document.createElement("button");
+    b.className="mode-row"+(unlocked?"":" locked");
+    b.setAttribute("aria-label", m.label+(unlocked?"":" (locked)"));
+    b.innerHTML=
+      '<span class="mode-num">0'+(idx+1)+'</span>'+
+      '<span class="mode-av" style="background:'+tint[0]+';color:'+tint[1]+'">'+modeAvatar(k)+'</span>'+
+      '<span class="mode-main"><span class="mode-name">'+esc(m.label)+'</span>'+
+      '<span class="mode-desc" style="display:block">'+esc(m.desc)+'</span>'+
+      '<span class="mode-sub" style="display:block">'+(beaten?"Beaten — replay any time": unlocked? tunerTexts[k] : "Locked — beat "+esc(MODES[MODE_ORDER[idx-1]].label)+" first")+'</span></span>'+
+      '<span class="mode-end">'+(beaten?'<span class="badge badge-green">'+IC.check+' Beaten</span>'+IC.chevR
+        : unlocked?'<span class="badge badge-blue">Play</span>'+IC.chevR
+        : '<span class="badge badge-grey">'+IC.lock+' Locked</span>')+'</span>';
+    b.onclick=()=>{ if(!unlocked){ toast("Locked — beat "+MODES[MODE_ORDER[idx-1]].label+" first to unlock "+m.label+"."); buzz(25); return; } startMode(k,false); };
+    list.appendChild(b);
+  });
+  // Endless row
+  const eUnlocked=modeUnlocked("endless");
+  const eb=document.createElement("button");
+  eb.className="mode-row"+(eUnlocked?"":" locked");
+  eb.innerHTML=
+    '<span class="mode-num">∞</span>'+
+    '<span class="mode-av" style="background:'+MODE_TINTS.endless[0]+';color:'+MODE_TINTS.endless[1]+'">'+modeAvatar("endless")+'</span>'+
+    '<span class="mode-main"><span class="mode-name">Endless Mode</span>'+
+    '<span class="mode-desc" style="display:block">'+esc(MODES.endless.desc)+'</span>'+
+    '<span class="mode-sub" style="display:block">Best: '+(state.progress.endlessBest||0)+' orders · Round scaling: 1–4 Easy · 5+ Medium · 10+ Hard · 15+ Very Hard</span></span>'+
+    '<span class="mode-end">'+(eUnlocked?'<span class="badge badge-blue">Play</span>'+IC.chevR:'<span class="badge badge-grey">'+IC.lock+' Locked</span>')+'</span>';
+  eb.onclick=()=>{ if(!eUnlocked){ toast("Locked — beat Easy, Medium, Hard and Very Hard to unlock Endless."); buzz(25); return; } startMode("endless",true); };
+  list.appendChild(eb);
+
+  updateAutoplayHome();
+  updateAiHome();
+}
+function updateAiPill(){
+  const pill=$("aiPill"); if(!pill) return;
+  const p=ai.phase();
+  pill.className="key-pill"+(p==="on"?" on":(p==="err"?" warn":""));
+  const txt=$("aiPillText");
+  if(txt) txt.textContent = p==="on"?"AI connected":p==="err"?"AI error":p==="set"?"AI not tested":"AI offline";
+}
+function updateAiHome(){
+  const badge=$("aiCardBadge"), sub=$("aiCardSub"), jobs=$("aiJobs");
+  const p=ai.phase();
+  if(badge){
+    badge.className="badge "+(p==="on"?"badge-green":(p==="err"?"badge-red":"badge-grey"));
+    badge.textContent = p==="on"?"Connected":p==="err"?"Error":p==="set"?"Not tested":"Offline";
+  }
+  if(sub){
+    sub.textContent = p==="on"
+      ? "One AI, three jobs: it writes every order in plain words, reviews your build, and plays for you once Auto-Play is unlocked."
+      : p==="err" ? ("AI error — "+(ai.lastErr||"unknown")+" The game keeps playing from orders.json.")
+      : p==="set" ? "A key is saved. Open AI settings and tap Test to switch the cloud customer on."
+      : "Without a key the game uses the built-in catalogue. Add your own NVIDIA key and one AI writes the orders, reviews them, then plays them.";
+  }
+  if(jobs){
+    const on=p==="on";
+    const items=[{on:on,label:"Customer"},{on:on,label:"Reviewer"},{on:on&&autoplayUnlocked(),label:"Auto-play"}];
+    jobs.innerHTML = items.map(it=>'<span class="ai-job'+(it.on?" on":"")+'">'+(it.on?IC.check:IC.lock)+' '+esc(it.label)+'</span>').join("");
+  }
+  updateAiPill();
+}
+function updateAutoplayHome(){
+  const un=autoplayUnlocked();
+  const st=$("autoplayStatus"), badge=$("autoplayBadge"), prog=$("autoplayProgress"),
+        fill=$("autoplayProgressFill"), ptxt=$("autoplayProgressText"), cl=$("autoplayChecklist");
+  if(!st) return;
+  const beatenCount=MODE_ORDER.filter(k=>state.progress.beaten[k]).length;
+  st.textContent = un ? "AI Auto-Play — unlocked" : "AI Auto-Play — locked";
+  badge.className="badge "+(un?"badge-green":"badge-grey");
+  badge.textContent = un ? "Unlocked" : "Locked";
+  prog.textContent = un
+    ? "Cheat reward earned: beat all four modes. The AI player now plays for you — the same AI writes the order, builds the phone with tools.json, then reviews it."
+    : "Beat all four modes to unlock the cheat where the AI plays for you. It must use tools.json like a player — no direct score changes.";
+  if(cl){
+    cl.innerHTML = MODE_ORDER.map(k=>{
+      const done=!!state.progress.beaten[k];
+      return '<span class="cl'+(done?" done":"")+'">'+(done?IC.check:IC.lock)+' '+esc(MODES[k].label)+'</span>';
+    }).join("") + '<span class="cl'+((state.progress.endlessRoundMax||0)>=10?" done":"")+'">'+(((state.progress.endlessRoundMax||0)>=10)?IC.check:IC.lock)+' Endless Round 10 · '+(state.progress.endlessRoundMax||0)+'/10</span>';
+  }
+  if(fill) fill.style.width = Math.round(beatenCount/MODE_ORDER.length*100)+"%";
+  if(ptxt) ptxt.textContent = beatenCount+"/4";
+  $("autoplayControlsHome").classList.toggle("hidden", !un);
+  syncSpeedSegs();
+}
+
+/* ---------------- rendering: game ---------------- */
+function showScreen(which){
+  $("screenHome").classList.toggle("hidden", which!=="home");
+  $("screenGame").classList.toggle("hidden", which!=="game");
+  window.scrollTo({top:0});
+}
+function totalCost(){
+  return CATS.reduce((s,c)=> s + (state.selections[c]?state.selections[c].price:0), 0);
+}
+function renderHUD(){
+  const cfg=currentConfig();
+  const cost=totalCost();
+  const tag=$("gameModeTag");
+  if(tag) tag.textContent = state.endless ? "Endless · "+(cfg.tier||"") : cfg.label;
+  const parts=[];
+  if(state.endless){
+    parts.push('<span class="chip">Round <span class="mono">'+state.round+'</span></span>');
+    parts.push('<span class="chip">Score <span class="mono">'+state.endlessScore+'</span></span>');
+    parts.push('<span class="chip'+(state.consecFails>0?" warn":"")+'">Returns in a row <span class="mono">'+state.consecFails+'/2</span></span>');
+  }else{
+    parts.push('<span class="chip">Passed <span class="mono">'+state.passedCount+'/10</span></span>');
+    parts.push('<span class="chip">Orders tried <span class="mono">'+state.attempts+'</span></span>');
+  }
+  const over = cfg.budget>0 && cost>cfg.budget;
+  parts.push('<span class="chip'+(over?" warn":"")+'">Build <span class="mono">$'+cost+(cfg.budget?(" / $"+cfg.budget):"")+'</span></span>');
+  if(cfg.timer>0) parts.push('<span class="chip" id="timerChip">'+IC.clock+'<span class="mono">'+fmtTime(state.timeLeft)+'</span></span>');
+  $("hud").innerHTML=parts.join("");
+  const tw=$("timerBarWrap");
+  if(cfg.timer>0){
+    tw.classList.remove("hidden");
+    const pct=state.timeTotal>0?Math.max(0,state.timeLeft/state.timeTotal*100):100;
+    const f=$("timerFill"); f.style.width=pct+"%"; f.classList.toggle("low",pct<=25);
+  }else tw.classList.add("hidden");
+}
+function batteryPct(part){
+  if(!part) return 0;
+  const m = (part.name.match(/(\d{4})/)||[])[1];
+  const map={"3000":42,"4000":58,"4500":68,"5000":76,"5500":84,"6000":94};
+  return map[m]||60;
+}
+function phonePreviewSVG(){
+  const s=state.selections;
+  const disp=s.Display, cam=s.Camera, cpu=s.Processor, bat=s.Battery, sto=s.Storage;
+  const vivid = disp && disp.traits.includes("vivid");
+  const smooth = disp && disp.traits.includes("smooth");
+  const sunlight = disp && disp.traits.includes("sunlight");
+  const hz = disp ? ((disp.name.match(/(\d+)Hz/)||[])[1]||"") : "";
+  let screenFill = "#22282f";
+  if(disp) screenFill = vivid ? "url(#scrWall)" : "url(#scrLcd)";
+  const onLight = disp && !vivid;
+  const fg = onLight ? "#22344a" : "#eef1f5";
+  const fgDim = onLight ? "rgba(34,52,74,.55)" : "rgba(238,241,245,.6)";
+  const bp=batteryPct(bat);
+  let camDots="";
+  if(cam){
+    camDots='<circle cx="80" cy="30" r="4.6" fill="#0b0f14" stroke="'+fgDim+'" stroke-width="1"/>';
+    if(cam.traits.some(t=>["wide","portrait","pro"].includes(t)))
+      camDots+='<circle cx="95" cy="30" r="3" fill="#0b0f14" stroke="'+fgDim+'" stroke-width="1"/>';
+    if(cam.traits.includes("pro"))
+      camDots+='<circle cx="108" cy="30" r="3" fill="#0b0f14" stroke="'+fgDim+'" stroke-width="1"/>';
+  }
+  let hzPill="";
+  if(smooth && hz)
+    hzPill='<g><rect x="58" y="44" width="44" height="16" rx="8" fill="rgba(0,0,0,.28)"/><text x="80" y="55.5" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700" fill="#fff">'+hz+'Hz</text></g>';
+  let glare="";
+  if(sunlight)
+    glare='<polygon points="20,10 74,10 38,310 10,310" fill="rgba(255,255,255,.20)"/>';
+  let emptyDisp="";
+  if(!disp)
+    emptyDisp='<rect x="26" y="120" width="108" height="64" rx="10" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.4" stroke-dasharray="5 4"/><text x="80" y="149" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.5" letter-spacing="1.5" fill="rgba(255,255,255,.65)">NO DISPLAY</text><text x="80" y="166" text-anchor="middle" font-family="ui-monospace,monospace" font-size="8.5" fill="rgba(255,255,255,.4)">fit a screen</text>';
+  let chip="";
+  if(cpu)
+    chip='<g stroke="'+fgDim+'" stroke-width="1.4"><rect x="66" y="236" width="28" height="21" rx="3" fill="none"/><path d="M72 230v6M80 230v6M88 230v6M72 257v6M80 257v6M88 257v6M60 242h6M60 250h6M94 242h6M94 250h6"/></g>';
+  const stoLabel = sto ? sto.name.replace("GB","")+" GB" : "";
+  return '<svg viewBox="0 0 160 322" role="img" aria-label="Phone preview">'+
+    '<defs>'+
+      '<linearGradient id="scrWall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#274690"/><stop offset=".55" stop-color="#7a4d8f"/><stop offset="1" stop-color="#e85d04"/></linearGradient>'+
+      '<linearGradient id="scrLcd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3d2e0"/><stop offset="1" stop-color="#93a9bd"/></linearGradient>'+
+      '<clipPath id="scrClip"><rect x="10" y="10" width="140" height="302" rx="17"/></clipPath>'+
+    '</defs>'+
+    '<rect x="2" y="70" width="3" height="34" rx="1.5" fill="#39424e"/><rect x="155" y="76" width="3" height="46" rx="1.5" fill="#39424e"/>'+
+    '<rect x="6" y="4" width="148" height="314" rx="26" fill="#11161d"/>'+
+    '<rect x="10" y="10" width="140" height="302" rx="22" fill="'+screenFill+'"/>'+
+    '<g clip-path="url(#scrClip)">'+ glare +
+      '<text x="20" y="30" font-family="ui-monospace,monospace" font-size="9.5" fill="'+fgDim+'">9:41</text>'+
+      camDots+
+      '<g><rect x="122" y="20" width="19" height="10" rx="2.5" fill="none" stroke="'+fgDim+'" stroke-width="1.2"/><rect x="124" y="22" width="'+Math.max(2,Math.round(15*bp/100))+'" height="6" rx="1" fill="'+fg+'"/><rect x="141.5" y="23" width="2.4" height="4" fill="'+fgDim+'"/></g>'+
+      hzPill+
+      (disp ? '<text x="80" y="158" text-anchor="middle" font-family="ui-monospace,monospace" font-size="21" font-weight="700" fill="'+fg+'">9:41</text><text x="80" y="176" text-anchor="middle" font-size="9" fill="'+fgDim+'">'+esc(disp.name)+'</text>' : "")+
+      emptyDisp+
+      chip+
+      (stoLabel ? '<text x="80" y="288" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700" fill="'+fgDim+'">'+esc(stoLabel)+'</text>' : "")+
+      '<rect x="62" y="300" width="36" height="3.5" rx="1.75" fill="'+fgDim+'"/>'+
+    '</g>'+
+    '<rect x="10" y="10" width="140" height="302" rx="22" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1"/>'+
+  '</svg>';
+}
+function renderGame(){
+  const o=state.order, cfg=currentConfig();
+  if(!o) return;
+  renderHUD();
+  let h="";
+  /* --- order ticket --- */
+  h+='<div class="ticket"><div class="ticket-stub">'+
+     '<div class="ticket-label">Order<br>No.</div><div class="ticket-no">'+esc(orderNo())+'</div>'+
+     '<div class="ticket-rule"></div>'+
+     '<div class="ticket-name">'+esc(o.customerName)+'</div><div class="ticket-type">'+esc(o.customerType)+'</div>'+
+     '<div class="ticket-tag"><span>'+esc(state.endless?"Endless":cfg.label)+'</span></div></div>'+
+     '<div class="ticket-main"><div class="ticket-req-label">'+esc(o.customerName)+' wants…</div><ul class="ticket-reqs">';
+  o.needs.forEach(n=>{ h+='<li>'+esc(n.text)+'</li>'; });
+  h+='</ul><div class="ticket-foot">'+
+     '<span class="ticket-src'+(o.source==="ai"?"":" local")+'">'+(o.source==="ai"?(o.cached?"AI customer · saved":"AI customer"):"Built-in customer")+'</span>'+
+     (cfg.budget?'<span class="ticket-src local">Budget $'+cfg.budget+'</span>':"")+
+     (cfg.timer>0?'<span class="ticket-src local">'+cfg.timer+' sec</span>':"")+
+     '<div class="ticket-note">Match the plain words to the parts yourself — read each part name and spec.</div>'+
+     '</div></div></div>';
+  /* --- bench: phone preview + build sheet --- */
+  const cost=totalCost();
+  const overBudget = cfg.budget>0 && cost>cfg.budget;
+  h+='<div class="bench"><div class="bench-in"><div class="phone-prev">'+phonePreviewSVG()+'<div class="bench-caption">Live bench preview</div></div>'+
+     '<div class="build-sheet"><div class="bs-title">Build sheet</div>';
+  CATS.forEach(cat=>{
+    const sel=state.selections[cat];
+    h+='<div class="bs-row '+(sel?"filled":"empty")+'"><span class="bs-ic">'+CAT_ICON[cat]+'</span>'+
+       '<span class="bs-meta"><span class="bs-cat">'+cat+'</span><br><span class="bs-part">'+(sel?esc(sel.name):"Not fitted yet")+'</span></span>'+
+       (sel?'<span class="bs-price">$'+sel.price+'</span>':"")+'</div>';
+  });
+  h+='<div class="bs-total"><span class="t">Total cost</span><span class="v'+(overBudget?" over":"")+'">$'+cost+'</span></div>';
+  if(cfg.budget>0){
+    const pct=Math.min(100,Math.round(cost/cfg.budget*100));
+    h+='<div class="budget-bar"><div class="budget-fill'+(overBudget?" over":"")+'" style="width:'+pct+'%"></div></div>'+
+       '<div class="budget-note'+(overBudget?" over":"")+'">'+(overBudget?("Over budget by $"+(cost-cfg.budget)+" — this build cannot pass."):("$"+(cfg.budget-cost)+" of $"+cfg.budget+" budget left"))+'</div>';
+  }
+  h+='</div></div></div>';
+  /* --- parts picker --- */
+  h+='<div class="section-label" style="margin-top:26px">Assembly — fit one part per group</div>';
+  CATS.forEach(cat=>{
+    const catNeeds=o.needs.filter(n=>n.category===cat);
+    const sel=state.selections[cat];
+    h+='<div class="cat-head"><span class="bs-ic" style="width:32px;height:32px;border-radius:10px">'+CAT_ICON[cat]+'</span><span class="cat-name">'+cat+'</span>'+
+       (sel?'<span class="cat-picked">'+esc(sel.name)+'</span>':"")+'</div>';
+    h+='<div class="opt-list">';
+    (o.options[cat]||[]).forEach(p=>{
+      const isSel=sel&&sel.id===p.id;
+      h+='<button type="button" class="part'+(isSel?" sel":"")+'" data-cat="'+esc(cat)+'" data-pid="'+esc(p.id)+'" aria-pressed="'+(isSel?"true":"false")+'">'+
+         '<span class="radio"></span><span class="pmeta"><span class="pname">'+esc(p.name)+'</span>'+
+         '<span class="pspec" style="display:block">'+esc(p.spec)+'</span>'+
+         '</span><span class="pprice">$'+p.price+'</span></button>';
+    });
+    h+='</div>';
+  });
+  /* --- sticky check bar --- */
+  const pickedCount=CATS.filter(c=>state.selections[c]).length;
+  h+='<div class="checkbar"><div class="checkbar-in"><div class="cb-info">'+
+     '<div class="cb-main">'+(pickedCount<5?("Fit "+(5-pickedCount)+" more part"+(5-pickedCount===1?"":"s")):(overBudget?"Over budget — swap a part":"Ready to check"))+'</div>'+
+     '<div class="cb-sub'+(overBudget?" over":"")+'">'+pickedCount+'/5 fitted · $'+cost+(cfg.budget?(" of $"+cfg.budget):"")+'</div></div>'+
+     '<button class="btn btn-accent" id="btnCheck" '+(pickedCount<5?"disabled":"")+'>Check match</button></div></div>';
+  $("gameBody").innerHTML=h;
+  $("gameBody").querySelectorAll(".part").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      if(state.autoplay.running){ toast("The AI is working — press Stop to take over.",2200); return; }
+      const cat=btn.getAttribute("data-cat"), pid=btn.getAttribute("data-pid");
+      const part=(o.options[cat]||[]).find(p=>p.id===pid);
+      if(part){ state.selections[cat]=part; buzz(12); renderGame(); }
+    });
+  });
+  const bc=$("btnCheck");
+  if(bc) bc.addEventListener("click",()=>doCheck(false));
+}
+
+/* ---------------- timer ---------------- */
+function stopTimer(){ if(state.timerId){ clearInterval(state.timerId); state.timerId=null; } }
+function startTimer(){
+  stopTimer();
+  const cfg=currentConfig();
+  state.timeTotal=state.order?state.order.timerSec:cfg.timer;
+  state.timeLeft=state.timeTotal; state.timedOut=false;
+  if(state.timeTotal>0){
+    renderHUD();
+    const chip=$("timerChip"); const mono=chip?chip.querySelector(".mono"):null;
+    state.timerId=setInterval(()=>{
+      state.timeLeft--;
+      const m2=$("timerChip")?$("timerChip").querySelector(".mono"):null;
+      if(m2) m2.textContent=fmtTime(state.timeLeft);
+      const pct=Math.max(0,state.timeLeft/state.timeTotal*100);
+      const f=$("timerFill"); if(f){ f.style.width=pct+"%"; f.classList.toggle("low",pct<=25); }
+      if(state.timeLeft<=10&&state.timeLeft>0) buzz(30);
+      if(state.timeLeft<=0){
+        stopTimer(); state.timedOut=true;
+        toast("Time's up — checking what you fitted.",2200); buzz([60,40,60]);
+        doCheck(true);
+      }
+    },1000);
+  }
+}
+
+/* ---------------- flow ---------------- */
+function startMode(key,endless){
+  closeModal();
+  state.modeKey=key; state.endless=!!endless;
+  state.round=1; state.passedCount=0; state.attempts=0;
+  state.endlessScore=0; state.consecFails=0;
+  stopAutoplay(false);
+  showScreen("game");
+  nextOrder(true);
+}
+function goHome(){
+  stopTimer(); stopAutoplay(false); closeModal();
+  state.orderToken++;
+  state.order=null; state.selections={}; state.checked=null;
+  showScreen("home"); renderHome();
+}
+async function nextOrder(first){
+  void first;
+  stopTimer();
+  state.checked=null; state.selections={}; state.timedOut=false;
+  const token = ++state.orderToken;
+  const cfg=currentConfig();
+  const cloud = ai.hasKey();
+  $("gameBody").innerHTML='<div class="loading"><div class="spinner"></div><div id="loadingText">'+
+    (cloud?"Asking the customer…":"Preparing your order…")+'</div>'+
+    '<div class="small muted">'+(cloud?"The same AI writes the order — the game still scores it locally.":"Orders come from orders.json. Add a key in AI settings for AI customers.")+'</div></div>';
+  renderHUD();
+  let order;
+  try{ order = await makeOrder(cfg); }
+  catch(e){ order = localOrder(cfg); }
+  if(token!==state.orderToken) return;
+  state.order=order;
+  if(state.endless){
+    state.progress.endlessRoundMax=Math.max(state.progress.endlessRoundMax||0,state.round);
+    saveProgress();
+  }
+  renderGame();
+  startTimer();
+  updateAiBar();
+  updateAiPill();
+}
+
+/* ---------------- check (local logic; AI only writes the review) ---------------- */
+async function doCheck(timedOut){
+  if(!state.order||state.checked) return;
+  stopTimer();
+  const cfg=currentConfig();
+  const checkBtn=$("btnCheck");
+  if(checkBtn){ checkBtn.disabled=true; checkBtn.textContent = ai.usable()?"Customer is reviewing…":"Checking…"; }
+  const lines=state.order.needs.map(n=>{
+    const part=n.category?state.selections[n.category]:null;
+    return {need:n, ok:!!partMatches(part||{},n), pickedName:part?part.name:"Nothing fitted"};
+  });
+  const matched=lines.filter(l=>l.ok).length;
+  const cost=totalCost();
+  const overBudget=cfg.budget>0&&cost>cfg.budget;
+  const passed=!timedOut&&!overBudget&&matched>=cfg.pass;
+  const perfect=matched===state.order.needs.length&&!overBudget&&!timedOut;
+  const stars=matched===0?1:Math.max(1,Math.min(5,Math.round(matched/state.order.needs.length*5)));
+  const result={lines,matched,total:state.order.needs.length,cost,overBudget,passed,perfect,stars,timedOut:!!timedOut};
+  state.checked=result;
+  buzz(passed?[20,40,20]:[70]);
+  /* The score above is final and local. The AI never changes it — it only writes the words. */
+  result.reviewText = localReview(result);
+  result.aiStars = result.stars;
+  result.reviewSource = "local";
+  if(ai.usable()){
+    try{
+      const rv = await aiReview(state.order, result, cfg);
+      if(rv){
+        result.reviewText = rv.text;
+        result.aiStars = rv.stars;
+        result.reviewSource = "ai";
+        aiCachePutReview(result);
+      }
+      updateAiPill();
+    }catch(err){
+      ai.lastOk = false;
+      ai.lastErr = (err && err.message) || "AI review failed";
+      const cached = aiCachedReview(result);
+      if(cached){ result.reviewText = cached; result.reviewSource = "cached"; }
+      aiLog("Review offline — used the built-in customer");
+      updateAiPill();
+    }
+  }
+  result.displayDecision = result.passed?"KEEP":"RETURN";
+  applyResult(result);
+  showResultModal(result);
+}
+function applyResult(result){
+  state.attempts++;
+  if(state.endless){
+    if(result.passed){ state.endlessScore+=1+(result.perfect?2:0); state.consecFails=0; }
+    else state.consecFails++;
+    state.progress.endlessBest=Math.max(state.progress.endlessBest||0,state.endlessScore);
+    state.progress.endlessRoundMax=Math.max(state.progress.endlessRoundMax||0,state.round);
+    saveProgress();
+  }else if(result.passed){
+    state.passedCount++;
+  }
+  renderHUD();
+}
+function starsHTML(n){
+  let s='<span class="stars" role="img" aria-label="'+n+' out of 5 stars">';
+  for(let i=1;i<=5;i++) s+=starSVG(i<=n);
+  return s+"</span>";
+}
+function showResultModal(result){
+  const cfg=currentConfig();
+  const keep=result.displayDecision==="KEEP";
+  const initial=(state.order.customerName||"?").charAt(0).toUpperCase();
+  const headline=result.passed?(result.perfect?"Perfect build":"Match") : result.timedOut?"Time ran out" : result.overBudget?"Over budget":"Missed the order";
+  let h='<div class="grab"></div>'+
+    '<div class="sheet-head"><div class="sheet-av">'+esc(initial)+'</div><div style="flex:1;min-width:0">'+
+    '<div class="sheet-title">'+esc(state.order.customerName)+' reviewed your build</div>'+
+    '<div class="sheet-sub">'+esc(headline)+' · '+result.matched+'/'+result.total+' wants matched</div></div>'+starsHTML(result.aiStars)+'</div>'+
+    '<div class="decision '+(keep?"keep":"return")+'">'+(keep?"Keep":"Return")+'</div>'+
+    '<div class="review-box">“'+esc(result.reviewText)+'”'+
+    '<div class="review-src">'+(result.reviewSource==="ai" ? ("AI customer review · "+esc(ai.model())) : result.reviewSource==="cached" ? "AI customer review (saved earlier)" : "Built-in customer review")+'</div></div>';
+  result.lines.forEach(l=>{
+    h+='<div class="result-line"><span class="ric '+(l.ok?"ok":"no")+'">'+(l.ok?IC.check:IC.cross)+'</span>'+
+       '<div style="flex:1;min-width:0"><b>'+esc(l.need.text)+'</b><br><span class="small muted">Fitted: '+esc(l.pickedName)+' · '+esc(l.need.category||"—")+'</span></div></div>';
+  });
+  h+='<div style="margin-top:8px"><div class="kv"><span>Build cost</span><b>$'+result.cost+(cfg.budget?(" / $"+cfg.budget):"")+'</b></div>'+
+     '<div class="kv"><span>Outcome</span><b>'+(result.passed?(result.perfect?"Perfect":"Passed"):"Returned")+'</b></div>';
+  if(state.endless){
+    h+='<div class="kv"><span>Endless score</span><b>'+state.endlessScore+' orders'+(result.perfect?" · perfect bonus":"")+'</b></div>'+
+       '<div class="kv"><span>Returns in a row</span><b>'+state.consecFails+'/2</b></div>';
+  }else{
+    h+='<div class="kv"><span>Progress in '+esc(cfg.label)+'</span><b>'+state.passedCount+'/10 passed</b></div>';
+  }
+  h+='</div>';
+  const autoOn=state.autoplay.running;
+  h+='<button class="btn btn-accent btn-block" id="btnResultNext" style="margin-top:18px" '+(autoOn?"disabled":"")+'>'+(autoOn?"AI is playing…":"Next order")+'</button>';
+  openModal(h);
+  const btn=$("btnResultNext");
+  if(btn) btn.onclick=()=>{ closeModal(); advanceAfterResult(result); };
+}
+function statCell(v,l){ return '<div class="stat-cell"><div class="sv">'+esc(v)+'</div><div class="sl">'+esc(l)+'</div></div>'; }
+function advanceAfterResult(result){
+  if(!state.endless&&state.passedCount>=10){
+    const key=state.modeKey;
+    state.progress.beaten[key]=true;
+    saveProgress();
+    stopAutoplay(false);
+    const nextKey=MODE_ORDER[MODE_ORDER.indexOf(key)+1];
+    const h='<div class="grab"></div><div class="sheet-hero"><div class="hero-ic">'+IC.trophy+'</div>'+
+      '<h2>'+esc(MODES[key].label)+' beaten</h2>'+
+      '<p>10 orders passed. '+(nextKey?("<b>"+esc(MODES[nextKey].label)+"</b> is now unlocked."):"<b>Endless Mode</b> is unlocked — and so is AI Auto-Play.")+'</p></div>'+
+      '<div class="stat-grid">'+statCell(state.attempts,"Orders tried")+statCell("10/10","Passed")+statCell(Object.keys(state.progress.beaten).length+"/4","Modes beaten")+'</div>'+
+      '<button class="btn btn-accent btn-block" id="btnDoneMode" style="margin-top:18px">Back to Home</button>';
+    openModal(h);
+    const b=$("btnDoneMode"); if(b) b.onclick=()=>goHome();
+    renderHome();
+    return;
+  }
+  if(state.endless){
+    if(state.consecFails>=2){
+      stopAutoplay(false);
+      const h='<div class="grab"></div><div class="sheet-hero return"><div class="hero-ic">'+IC.ret+'</div>'+
+        '<h2>Game over</h2><p>Two returns in a row. The customers have spoken.</p></div>'+
+        '<div class="stat-grid">'+statCell(state.round,"Round reached")+statCell(state.endlessScore,"Score")+statCell(state.progress.endlessBest||0,"Best")+'</div>'+
+        (autoplayUnlocked()?'<p style="text-align:center;margin-top:14px"><span class="badge badge-green">'+IC.check+' AI Auto-Play unlocked</span></p>'
+          :'<p class="small muted" style="text-align:center;margin-top:14px">Reach Round 10 in Endless (after beating all four modes) to unlock AI Auto-Play.</p>')+
+        '<button class="btn btn-accent btn-block" id="btnRetryEndless" style="margin-top:16px">Play Endless again</button>'+
+        '<button class="btn btn-outline btn-block" id="btnGoHome2" style="margin-top:9px">Home</button>';
+      openModal(h);
+      const r=$("btnRetryEndless"); if(r) r.onclick=()=>startMode("endless",true);
+      const g=$("btnGoHome2"); if(g) g.onclick=()=>goHome();
+      renderHome();
+      return;
+    }
+    state.round++;
+  }
+  nextOrder(false);
+}
+
+/* ---------------- modals ---------------- */
+function openModal(html){
+  $("modalRoot").innerHTML='<div class="modal-bg" id="modalBg"><div class="modal">'+html+'</div></div>';
+  const bg=$("modalBg");
+  if(bg) bg.addEventListener("click",e=>{ if(e.target===bg && !state.autoplay.running) closeModal(); });
+}
+function closeModal(){ $("modalRoot").innerHTML=""; }
+
+/* ---------------- AI settings sheet ---------------- */
+function openSettings(){
+  const gear='<svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.6v2.8M12 18.6v2.8M4.4 4.4l2 2M17.6 17.6l2 2M2.6 12h2.8M18.6 12h2.8M4.4 19.6l2-2M17.6 6.4l2-2"/></svg>';
+  const st = ai.phase()==="on" ? {cls:"key-status ok", text:"Connected — "+ai.model()+" is answering."}
+    : ai.phase()==="err" ? {cls:"key-status err", text:"Not connected — "+(ai.lastErr||"unknown error")}
+    : {cls:"key-status off", text:"No key saved — the game plays offline from orders.json."};
+  let h='<div class="grab"></div>'+
+    '<div class="sheet-head"><div class="sheet-av">'+gear+'</div>'+
+      '<div style="flex:1;min-width:0"><div class="sheet-title">AI settings</div>'+
+      '<div class="sheet-sub">NVIDIA NIM · your key stays in this browser</div></div></div>'+
+    '<div class="field"><label for="mKey">NVIDIA API key</label>'+
+      '<div class="key-wrap"><input id="mKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="nvapi-…" value="'+esc(ai.key())+'">'+
+      '<button class="key-eye" id="mEye" type="button">Show</button></div></div>'+
+    '<div class="field"><label for="mWorker">Worker URL — the proxy</label>'+
+      '<input id="mWorker" type="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://phone-assembly.you.workers.dev" value="'+esc(ai.worker())+'">'+
+      '<div class="sheet-note">NVIDIA sends no CORS header, so a web page cannot call it directly. Worker.js in this project is that bridge: it forwards your key and adds the header.</div></div>'+
+    '<div class="field"><label for="mModel">Model</label>'+
+      '<input id="mModel" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+DEFAULT_MODEL+'" value="'+esc(ai.model())+'">'+
+      '<div class="sheet-note">'+esc(DEFAULT_MODEL)+' is fast and fine. meta/llama-3.3-70b-instruct is smarter and slower.</div></div>'+
+    '<button class="btn btn-accent btn-block" id="mSave" style="margin-top:14px">Save &amp; test connection</button>'+
+    '<div class="'+st.cls+'" id="mStatus">'+esc(st.text)+'</div>'+
+    '<button class="btn btn-text" id="mHelpBtn" style="margin:10px 0 0 -14px">How do I get these?</button>'+
+    '<div class="hidden" id="mHelp">'+
+      '<ol class="steps">'+
+        '<li>Free key: <a href="https://build.nvidia.com" target="_blank" rel="noopener">build.nvidia.com</a> → profile → API keys → generate (<code>nvapi-…</code>).</li>'+
+        '<li>Proxy: Cloudflare → Workers &amp; Pages → Create → Worker → paste <code>worker.js</code> from this project → Deploy. Copy the <code>…workers.dev</code> address.</li>'+
+        '<li>Paste that address in Worker URL above. The worker holds no key — yours is only forwarded.</li>'+
+        '<li>Save &amp; test. Green means the AI customer, the reviewer and Auto-Play are live.</li>'+
+      '</ol></div>'+
+    '<div class="btn-row"><button class="btn btn-outline" id="mRemove">Remove key</button>'+
+      '<button class="btn btn-outline" id="mClose">Close</button></div>';
+  openModal(h);
+  const eye=$("mEye"), inp=$("mKey");
+  if(eye&&inp) eye.onclick=()=>{ const show=inp.type==="password"; inp.type=show?"text":"password"; eye.textContent=show?"Hide":"Show"; };
+  const hb=$("mHelpBtn"), help=$("mHelp");
+  if(hb&&help) hb.onclick=()=>{ help.classList.toggle("hidden"); hb.textContent=help.classList.contains("hidden")?"How do I get these?":"Hide the steps"; };
+  const sv=$("mSave"); if(sv) sv.onclick=saveAiSettings;
+  const rm=$("mRemove");
+  if(rm) rm.onclick=()=>{
+    try{ localStorage.removeItem(LS_KEY); }catch(e){}
+    ai.lastOk=false; ai.lastErr="";
+    const s=$("mStatus"); if(s){ s.className="key-status off"; s.textContent="Key removed — the game plays offline from orders.json."; }
+    if(inp) inp.value="";
+    updateAiPill(); updateAiHome(); renderHome(); toast("Key removed");
+  };
+  const cl=$("mClose"); if(cl) cl.onclick=closeModal;
+}
+async function saveAiSettings(){
+  const key=$("mKey").value.trim();
+  const worker=$("mWorker").value.trim().replace(/\/+$/,"");
+  const model=$("mModel").value.trim();
+  try{
+    if(key) localStorage.setItem(LS_KEY,key); else localStorage.removeItem(LS_KEY);
+    if(worker) localStorage.setItem(LS_WORKER,worker); else localStorage.removeItem(LS_WORKER);
+    localStorage.setItem(LS_MODEL, model||DEFAULT_MODEL);
+  }catch(e){}
+  ai.lastOk=false; ai.lastErr=""; ai.downUntil=0;
+  const st=$("mStatus"), sv=$("mSave");
+  updateAiPill(); updateAiHome(); renderHome();
+  if(!key){
+    if(st){ st.className="key-status off"; st.textContent="No key saved — the game plays offline from orders.json."; }
+    return;
+  }
+  if(sv) sv.disabled=true;
+  if(st){ st.className="key-status off"; st.innerHTML='<span class="spin-s"></span> Testing '+esc(ai.model())+'…'; }
+  try{
+    const r=await aiChat([{role:"user",content:"Reply with one word: ready"}],{temperature:0,maxTokens:8,timeout:24000});
+    const reply=String((r.message&&r.message.content)||"").trim().slice(0,40);
+    ai.lastOk=true; ai.lastErr="";
+    if(st){ st.className="key-status ok"; st.textContent="Connected. "+ai.model()+" replied: "+(reply||"ok")+". The customer, the reviewer and Auto-Play now use it."; }
+    toast("AI connected");
+  }catch(err){
+    ai.lastOk=false; ai.lastErr=(err&&err.message)||"Connection failed";
+    if(st){ st.className="key-status err"; st.textContent=ai.lastErr+(ai.worker()?"":" Add your Worker URL above — browsers cannot call NVIDIA directly."); }
+  }
+  if(sv) sv.disabled=false;
+  updateAiPill(); updateAiHome(); renderHome();
+}
+
+/* ---------------- AI AUTO-PLAY (Phase 3, locked cheat) ---------------- */
+function speedDelay(base){
+  const s=state.autoplay.speed;
+  if(s==="instant") return 0;
+  if(s==="slow") return Math.max(800,base||1000);
+  return Math.max(250,Math.round((base||700)/2.2));
+}
+function aiLog(msg){
+  state.aiLog.unshift(msg);
+  state.aiLog=state.aiLog.slice(0,3);
+  const el=$("aiLog");
+  if(el) el.innerHTML=state.aiLog.map(m=>"<div>"+esc(m)+"</div>").join("");
+}
+function updateAiBar(){
+  const bar=$("aiBar"); if(!bar) return;
+  const on=state.autoplay.on||state.autoplay.running;
+  bar.classList.toggle("hidden", !(on&&!$("screenGame").classList.contains("hidden")));
+  $("aiBarTitle").textContent="AI is playing — "+(state.endless?("Round "+state.round):(MODES[state.modeKey]?MODES[state.modeKey].label:""));
+  const sub=bar.querySelector(".sub");
+  if(sub) sub.textContent = ai.hasKey()
+    ? "AI vs AI — it wrote the wants, builds the phone with tools.json, then reviews it."
+    : "Built-in player vs built-in customer. Add a key in AI settings for the cloud AI.";
+  const t=$("btnToggleAuto"); if(t) t.textContent=state.autoplay.on?"Auto ON":"Auto OFF";
+}
+function syncSpeedSegs(){
+  ["segSpeedHome","segSpeedGame"].forEach(id=>{
+    const el=$(id); if(!el) return;
+    el.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.getAttribute("data-speed")===state.autoplay.speed));
+  });
+}
+async function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
+function waitDelay(base){ const d=speedDelay(base); return d>0?sleep(d):Promise.resolve(); }
+function explainPick(cat,part,order){
+  const needsHere=order.needs.filter(n=>n.category===cat);
+  const hit=needsHere.filter(n=>partMatches(part,n));
+  if(hit.length) return "AI picked "+part.name+" — customer wants: "+hit[0].text;
+  if(needsHere.length) return "AI picked "+part.name+" — best fit for: "+needsHere[0].text;
+  return "AI picked "+part.name+" — no "+cat.toLowerCase()+" wants, sensible part";
+}
+function normCat(c){
+  const s=String(c==null?"":c).trim().toLowerCase();
+  return CATS.filter(x=>x.toLowerCase()===s)[0] || null;
+}
+function blockUnknownTool(name){
+  return {error:"BLOCKED: tool '"+name+"' is not in tools.json. Allowed: "+Array.from(ALLOWED_TOOLS).join(", ")};
+}
+async function runTool(name,args){
+  if(!ALLOWED_TOOLS.has(name)) return blockUnknownTool(name);
+  const fn=toolImpl[name];
+  if(!fn) return blockUnknownTool(name);
+  try{ return await fn(args||{}); }
+  catch(err){ return {error:String((err&&err.message)||err)}; }
+}
+const toolImpl = {
+  async get_current_order(){
+    const o=state.order; if(!o) return {error:"no order"};
+    return {customer_name:o.customerName, customer_type:o.customerType, wants:o.needs.map(n=>n.text),
+            budget:o.budget||null, timer_seconds:o.timerSec||null, round:state.endless?state.round:state.attempts+1,
+            fitted:CATS.filter(c=>state.selections[c]).length+"/5"};
+  },
+  async get_part_options(args){
+    const cat=normCat(args&&args.category);
+    if(!cat) return {error:"unknown category "+((args&&args.category)||""), categories:CATS};
+    const o=state.order; if(!o) return {error:"no order"};
+    return {category:cat, options:(o.options[cat]||[]).map(p=>({part_id:p.id,name:p.name,price:p.price,spec:p.spec,traits:p.traits}))};
+  },
+  async choose_part(args){
+    const cat=normCat(args&&args.category);
+    if(!cat) return {error:"unknown category "+((args&&args.category)||""), categories:CATS};
+    const pid=String((args&&(args.part_id||args.partId))||"");
+    const o=state.order; if(!o) return {error:"no order"};
+    const part=(o.options[cat]||[]).filter(p=>p.id===pid)[0];
+    if(!part) return {error:"part_id "+pid+" is not an option for "+cat, options:(o.options[cat]||[]).map(p=>p.id), hint:"copy a part_id exactly as get_part_options returned it"};
+    state.selections[cat]=part;
+    const reason=String((args&&(args.reason||args.why))||"").trim().slice(0,160);
+    aiLog(explainPick(cat,part,o)+(reason?(" — "+reason):""));
+    renderGame();
+    return {ok:true,category:cat,picked:part.name,part_id:part.id,cost_so_far:totalCost(),
+            budget:currentConfig().budget||null, over_budget:currentConfig().budget>0&&totalCost()>currentConfig().budget};
+  },
+  async get_score(){
+    const cfg=currentConfig();
+    return {mode:state.endless?"endless":state.modeKey, round:state.endless?state.round:state.passedCount,
+            passed:state.passedCount, endless_score:state.endlessScore,
+            cost:totalCost(), budget:cfg.budget||null, time_left:state.timeLeft,
+            fitted:state.selections.Display||state.selections.Processor||state.selections.Camera||state.selections.Battery||state.selections.Storage
+              ? CATS.filter(c=>state.selections[c]).length+"/5" : "0/5"};
+  },
+  async check_match(){
+    const o=state.order; if(!o) return {error:"no order"};
+    if(state.checked){
+      const r=state.checked;
+      return {matched:r.matched+"/"+r.total, cost:r.cost, passed:!!r.passed, already_checked:true};
+    }
+    const missing=CATS.filter(c=>!state.selections[c]);
+    if(missing.length) return {error:"fit these first: "+missing.join(", "), fitted:(5-missing.length)+"/5"};
+    await doCheck(false);
+    const r=state.checked||{};
+    const cfg=currentConfig();
+    return {matched:r.matched+"/"+r.total, cost:r.cost+(cfg.budget?(" of $"+cfg.budget):""),
+            over_budget:!!r.overBudget, timed_out:!!r.timedOut, passed:!!r.passed,
+            review:r.reviewText};
+  },
+  async next_order(){
+    if(!state.checked) return {error:"call check_match first"};
+    if(state.autoplay.running) return {ok:true,note:"order closed"};
+    closeModal(); advanceAfterResult(state.checked);
+    return {ok:true};
+  },
+  async create_customer_want(){ return {ok:true,note:"Phase 1 already wrote this order (the same AI is the customer)."}; },
+  async write_customer_review(){ return {ok:true,note:"Phase 2 writes the review after Check (the same AI is the reviewer)."}; }
+};
+async function startAutoplay(){
+  if(!autoplayUnlocked()){
+    toast("AI Auto-Play is locked — beat all four modes first.");
+    return;
+  }
+  if(state.autoplay.running) return;
+  state.autoplay.on=true; state.autoplay.running=true; state.autoplay.stopFlag=false;
+  if($("screenGame").classList.contains("hidden")){
+    showScreen("game");
+    if(!state.order){
+      state.modeKey="endless"; state.endless=true; state.round=1;
+      state.passedCount=0; state.attempts=0; state.endlessScore=0; state.consecFails=0;
+      await nextOrder(true);
+    }
+  }
+  updateAiBar();
+  aiLog(ai.hasKey() ? "Same AI, three jobs — it is the customer, the builder and the reviewer."
+    : "No key — the built-in player plays this order. Add a key in AI settings for the real player.");
+  runAutoplayLoop();
+}
+function stopAutoplay(rerender){
+  void rerender;
+  const wasRunning=state.autoplay.running;
+  state.autoplay.on=false; state.autoplay.running=false; state.autoplay.stopFlag=true;
+  updateAiBar();
+  if(wasRunning&&state.order&&!state.checked&&!$("screenGame").classList.contains("hidden")) renderGame();
+  const b=$("btnResultNext"); if(b){ b.disabled=false; b.textContent="Next order"; }
+  if(wasRunning) aiLog("Auto-Play stopped — you're back in control.");
+}
+/* Phase 3 · the same AI now plays, and may only call the tools in tools.json.
+   The prompt below IS the decision engine: the AI reads the plain-word wants,
+   looks at every real option (name + spec + price), and decides each part
+   itself via choose_part. Nothing here pre-picks parts for it; the local
+   player only steps in if the AI call fails or times out. */
+const PLAY_TOOLS = TOOLS_DEF.filter(t=>["get_current_order","get_part_options","choose_part","check_match","next_order","get_score"].indexOf(t.name)>=0)
+  .map(t=> t.name==="choose_part"
+    ? Object.assign({}, t, {parameters:{type:"object",properties:{category:{type:"string",enum:CATS},part_id:{type:"string"},reason:{type:"string"}},required:["category","part_id"]}})
+    : t);
+const AI_PLAYER_PROMPT =
+  "You are the AI player in the phone-assembly game. You must actually PLAY — every part is your decision, made by calling choose_part. "
+  +"You may ONLY call the provided tools. Never invent a tool, never change the score directly.\n"
+  +"Work in exactly this order:\n"
+  +"1. get_current_order — read the customer's plain-word wants, the budget and the timer.\n"
+  +"2. get_part_options for Display, Processor, Camera, Battery and Storage — look at every option's name, spec and price. "
+  +"You decide from these real parts only.\n"
+  +"3. Decide: map each plain-word want to the part whose spec satisfies it (for example: 'night photos clear' -> a camera offering OIS and a large sensor; "
+  +"'screen feels smooth' -> a 120Hz display; 'big games without lag' -> a top-tier chipset with a strong GPU). "
+  +"When two wants conflict, pick the part that satisfies the most wants in that category. "
+  +"Watch the running cost: if a budget is given, the total must stay at or under it — prefer the cheaper part when two parts satisfy the same want.\n"
+  +"4. choose_part once per category with that category and the exact part_id get_part_options returned, plus a short reason naming the want it satisfies. "
+  +"Copy part_id exactly — never invent or shorten one. If choose_part returns an error, read it and pick again from the returned options.\n"
+  +"5. check_match — only when all five categories are fitted. Read matched/missed.\n"
+  +"6. next_order, then stop.\n"
+  +"Do not answer in words instead of calling tools. Do not skip categories.";
+async function aiPlayOneOrder(){
+  const o=state.order;
+  if(!o||state.checked) return true;
+  const cfg=currentConfig();
+  const msgs=[
+    {role:"system",content:AI_PLAYER_PROMPT},
+    {role:"user",content:"Play this order end to end and make every part decision yourself. Customer is "+o.customerName+" ("+o.customerType+")."
+      +(cfg.budget?(" Budget is $"+cfg.budget+" total — stay under it."):" No budget limit on this order.")
+      +(o.timerSec?(" Timer is "+o.timerSec+" seconds."):"")
+      +" Start with get_current_order."}
+  ];
+  for(let step=0; step<16; step++){
+    if(!state.autoplay.running||state.autoplay.stopFlag) return true;
+    let msg;
+    try{
+      msg = (await aiChat(msgs,{tools:PLAY_TOOLS, temperature:0.2, maxTokens:700})).message;
+    }catch(err){
+      ai.lastOk=false; ai.lastErr=(err&&err.message)||"AI play failed";
+      aiLog("AI player unreachable — built-in player takes this order");
+      updateAiPill();
+      return false;
+    }
+    const content=String(msg.content||"").trim();
+    const calls=msg.tool_calls||[];
+    msgs.push({role:"assistant", content:content||null, tool_calls:calls.length?calls:undefined});
+    if(!calls.length){
+      if(content) aiLog("AI: "+content.replace(/\s+/g," ").slice(0,80));
+      msgs.push({role:"user",content:"Call the tools now and make the part decisions yourself — do not answer in words."});
+      await waitDelay(280);
+      continue;
+    }
+    for(const call of calls){
+      if(!state.autoplay.running||state.autoplay.stopFlag) return true;
+      const name=(call.function&&call.function.name)||"";
+      let args={}; try{ args=JSON.parse((call.function&&call.function.arguments)||"{}")||{}; }catch(e){}
+      if(ALLOWED_TOOLS.has(name)) aiLog("AI → "+name+(name==="choose_part"?" "+(args.category||"")+" · "+(args.reason||args.part_id||""):""));
+      const out=await runTool(name,args);
+      msgs.push({role:"tool", tool_call_id:call.id||name, content:JSON.stringify(out).slice(0,1400)});
+      await waitDelay(380);
+      if(state.checked) return true;
+    }
+  }
+  return !!state.checked;
+}
+async function autoplayOneOrder(){
+  if(ai.usable()){
+    const ok=await aiPlayOneOrder();
+    if(ok) return;
+  }
+  await autoplayHeuristicOneOrder();
+}
+async function runAutoplayLoop(){
+  while(state.autoplay.running&&!state.autoplay.stopFlag){
+    if(!state.order) break;
+    if(state.checked){
+      const done=state.checked;
+      closeModal();
+      advanceAfterResult(done);
+      await waitDelay(500);
+      continue;
+    }
+    await autoplayOneOrder();
+    await waitDelay(350);
+  }
+  state.autoplay.running=false;
+  updateAiBar();
+}
+function fillMissingHeuristic(){
+  const o=state.order; if(!o) return;
+  CATS.forEach(cat=>{
+    if(state.selections[cat]) return;
+    const cn=o.needs.filter(n=>n.category===cat);
+    const ranked=(o.options[cat]||[]).map(p=>({p,hit:cn.filter(n=>partMatches(p,n)).length})).sort((a,b)=>b.hit-a.hit||a.p.price-b.p.price);
+    if(ranked.length){ state.selections[cat]=ranked[0].p; aiLog(explainPick(cat,ranked[0].p,o)); }
+  });
+}
+async function autoplayHeuristicOneOrder(){
+  const o=state.order; if(!o||state.checked) return;
+  aiLog("get_current_order → "+o.customerName+" wants "+o.needs.length+" things");
+  await waitDelay(500);
+  for(const cat of CATS){
+    if(state.autoplay.stopFlag||!state.autoplay.running) return;
+    aiLog("get_part_options "+cat);
+    await waitDelay(420);
+    const cn=o.needs.filter(n=>n.category===cat);
+    const ranked=(o.options[cat]||[]).map(p=>({p,hit:cn.filter(n=>partMatches(p,n)).length})).sort((a,b)=>b.hit-a.hit||a.p.price-b.p.price);
+    const pick=ranked[0]&&ranked[0].p;
+    if(pick){ toolImpl.choose_part({category:cat,part_id:pick.id}); }
+    await waitDelay(650);
+  }
+  if(state.autoplay.stopFlag||!state.autoplay.running) return;
+  aiLog("check_match");
+  await doCheck(false);
+  await waitDelay(1000);
+  if(state.checked&&state.autoplay.running&&!state.autoplay.stopFlag){
+    aiLog("next_order");
+    closeModal(); advanceAfterResult(state.checked);
+  }
+}
+
+/* ---------------- optional: adopt orders.json if reachable ---------------- */
+async function adoptOrdersJSON(){
+  try{
+    const res=await fetch("orders.json",{cache:"no-store"});
+    if(!res.ok) return;
+    const data=await res.json();
+    if(data&&data.parts){
+      CATS.forEach(cat=>{ if(Array.isArray(data.parts[cat])&&data.parts[cat].length) PARTS[cat]=data.parts[cat].map(p=>({id:p.id,name:p.name,price:p.price,spec:p.spec||"",traits:p.traits||[]})); });
+    }
+    if(data&&Array.isArray(data.needs)&&data.needs.length){
+      NEEDS.length=0;
+      data.needs.forEach(n=>NEEDS.push({id:n.id,category:n.category,trait:n.trait,text:n.text,kw:n.kw||[]}));
+    }
+    if(data&&Array.isArray(data.customers)&&data.customers.length){
+      CUSTOMERS.length=0;
+      data.customers.forEach(c=>CUSTOMERS.push({name:c.name,type:c.type}));
+    }
+  }catch(e){ /* offline / file:// — embedded catalogue already loaded */ }
+}
+
+/* ---------------- events ---------------- */
+function bindEvents(){
+  $("btnHomeTop").addEventListener("click",goHome);
+  const s1=$("btnSettings"); if(s1) s1.addEventListener("click",openSettings);
+  const s2=$("btnSettingsHome"); if(s2) s2.addEventListener("click",openSettings);
+  $("btnBackHome").addEventListener("click",goHome);
+  $("btnAutoHome").addEventListener("click",()=>startAutoplay());
+  $("btnStopAuto").addEventListener("click",()=>{ stopAutoplay(); toast("Auto-Play stopped — you're in control"); });
+  const tog=$("btnToggleAuto");
+  if(tog) tog.addEventListener("click",()=>{ state.autoplay.running?stopAutoplay():startAutoplay(); });
+  ["segSpeedHome","segSpeedGame"].forEach(id=>{
+    const el=$(id); if(!el) return;
+    el.querySelectorAll("button").forEach(b=>{
+      b.addEventListener("click",()=>{
+        state.autoplay.speed=b.getAttribute("data-speed");
+        syncSpeedSegs();
+        aiLog("Speed: "+state.autoplay.speed);
+      });
+    });
+  });
+}
+
+/* ---------------- init ---------------- */
+bindEvents();
+renderHome();
+syncSpeedSegs();
+updateAiBar();
+updateAiHome();
+adoptOrdersJSON().then(()=>renderHome());
+</script>
+</body>
+</html>

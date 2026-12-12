@@ -30,8 +30,7 @@ const NVIDIA = "https://integrate.api.nvidia.com/v1";
 /* Exact origins, no trailing slash. Add "https://…" lines here if the game ever
    moves, or "null" if it is opened from a file / a sandboxed frame. */
 const ALLOWED_ORIGINS = [
-  "https://phone-assembly-hpwq--preview.freemilk.app",
-  "https://phone-assembly-hpwq.freemilk.app"
+  "https://phone-assembly-hpwq--preview.freemilk.app"
 ];
 const ALLOW_ALL = ALLOWED_ORIGINS.indexOf("*") >= 0;
 
